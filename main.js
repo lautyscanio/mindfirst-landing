@@ -1,97 +1,92 @@
-// MIND FIRST — landing. Sin dependencias. Si este archivo no carga, la pagina se lee entera igual.
+// MIND FIRST — landing. Sin dependencias. Sin JavaScript la pagina se lee entera: los dos caminos (estudiantes y
+// docentes) quedan visibles uno debajo del otro; este script los convierte en pestañas.
 (() => {
+  const L = window.MFLanding || { idioma: "en", texto: (_, v) => `${(v && v.n) || ""}% of the words are yours` };
+  const raiz = document.documentElement;
+  const reducido = window.matchMedia("(prefers-reduced-motion: reduce)");
+
   // ---------------------------------------------------------------- entradas al hacer scroll (una vez)
-  const objetivos = [...document.querySelectorAll("[data-reveal]")];
-  // escalonado: dentro de cada seccion, cada parte entra 80 ms despues de la anterior
-  document.querySelectorAll("section, header").forEach((sec) => {
-    sec.querySelectorAll(":scope [data-reveal]").forEach((el, i) => {
-      if (!el.style.getPropertyValue("--retardo")) el.style.setProperty("--retardo", `${Math.min(i, 5) * 80}ms`);
+  function prepararEntradas(contenedor) {
+    const els = [...contenedor.querySelectorAll("[data-reveal]:not(.is-in)")];
+    els.forEach((el, i) => el.style.setProperty("--retardo", `${Math.min(i % 4, 3) * 70}ms`));
+    if (!("IntersectionObserver" in window)) { els.forEach((el) => el.classList.add("is-in")); return; }
+    const io = new IntersectionObserver((entradas) => {
+      for (const e of entradas) if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+    els.forEach((el) => io.observe(el));
+  }
+  prepararEntradas(document);
+  window.addEventListener("load", () => setTimeout(() => {
+    document.querySelectorAll("[data-reveal]:not(.is-in)").forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) el.classList.add("is-in");
+    });
+  }, 1800));
+
+  // ---------------------------------------------------------------- estudiantes | docentes
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const paneles = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
+  const selector = document.querySelector(".selector");
+
+  function elegir(indice, { foco = false } = {}) {
+    tabs.forEach((t, i) => {
+      const activo = i === indice;
+      t.setAttribute("aria-selected", String(activo));
+      t.tabIndex = activo ? 0 : -1;
+      const panel = paneles[i];
+      if (activo && panel.hidden) {
+        panel.hidden = false;
+        panel.classList.remove("panel--entra");
+        void panel.offsetWidth;                    // reinicia la transicion de entrada
+        panel.classList.add("panel--entra");
+        prepararEntradas(panel);
+      } else if (!activo) {
+        panel.hidden = true;
+      }
+    });
+    if (selector) selector.dataset.activo = String(indice);
+    if (foco) tabs[indice].focus();
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => elegir(i));
+    tab.addEventListener("keydown", (e) => {
+      const paso = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (e.key === "Home") { e.preventDefault(); elegir(0, { foco: true }); return; }
+      if (e.key === "End") { e.preventDefault(); elegir(tabs.length - 1, { foco: true }); return; }
+      if (!paso) return;
+      e.preventDefault();
+      elegir((i + paso + tabs.length) % tabs.length, { foco: true });
     });
   });
-  if (!("IntersectionObserver" in window)) {
-    objetivos.forEach((el) => el.classList.add("is-in"));
-  } else {
-    const io = new IntersectionObserver((entradas) => {
-      for (const e of entradas) {
-        if (!e.isIntersecting) continue;
-        e.target.classList.add("is-in");
-        io.unobserve(e.target);
-      }
-    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.08 });
-    objetivos.forEach((el) => io.observe(el));
-    // red de seguridad: nada queda oculto si el observador no dispara
-    window.addEventListener("load", () => setTimeout(() => {
-      objetivos.forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add("is-in"); });
-    }, 2000));
-  }
+
+  // Enlaces "Para estudiantes / Para docentes" del menu y el pie: abren su camino y bajan hasta el selector
+  document.querySelectorAll("[data-abre]").forEach((a) => {
+    a.addEventListener("click", () => elegir(a.dataset.abre === "docentes" ? 1 : 0));
+  });
+  elegir(location.hash === "#docentes" ? 1 : 0);
 
   // ---------------------------------------------------------------- el borrador cita tus palabras
   const entrada = document.getElementById("mi-respuesta");
   const eco = document.getElementById("eco");
   const borrador = document.querySelector(".borrador");
-  const pct = document.getElementById("pct-palabras");
+  const cuenta = document.getElementById("cuenta-palabras");
   const verAutoria = document.getElementById("ver-autoria");
-  const palabras = (t) => (t.trim().match(/[\p{L}\p{N}]+/gu) || []).length;
+  const palabras = (s) => (s.trim().match(/[\p{L}\p{N}]+/gu) || []).length;
 
   function recontar() {
-    if (!borrador || !pct) return;
+    if (!borrador || !cuenta) return;
     const tuyas = [...borrador.querySelectorAll(".tuyo")].reduce((n, el) => n + palabras(el.textContent), 0);
     const ia = [...borrador.querySelectorAll(".ia")].reduce((n, el) => n + palabras(el.textContent), 0);
     const total = tuyas + ia;
-    pct.textContent = total ? `${Math.round((tuyas / total) * 100)}%` : "—";
+    cuenta.textContent = L.texto("_cuenta", { n: total ? Math.round((tuyas / total) * 100) : 0 });
   }
-
   if (entrada && eco) {
     const original = eco.textContent;
-    entrada.addEventListener("input", () => {
-      const texto = entrada.value.replace(/\s+/g, " ").trim();
-      eco.textContent = texto || original;
-      recontar();
-    });
+    entrada.addEventListener("input", () => { eco.textContent = entrada.value.replace(/\s+/g, " ").trim() || original; recontar(); });
   }
-  if (verAutoria && borrador) {
-    verAutoria.addEventListener("change", () => borrador.classList.toggle("sin-marcas", !verAutoria.checked));
-  }
+  if (verAutoria && borrador) verAutoria.addEventListener("change", () => borrador.classList.toggle("sin-marcas", !verAutoria.checked));
   recontar();
 
-  // ---------------------------------------------------------------- ajustes del docente (misma frase que la app)
-  // Replica `vista_previa.frase()` del backend (spec 013): los rangos y los valores por defecto son los del sistema.
-  const frase = document.getElementById("frase-ajustes");
-  const valores = { aportes: 2, preguntas: 4, techo: 8, adjuntos: true, guia: "perfil_del_alumno" };
-  const NIVEL = { principiante: "principiante", intermedio: "intermedio", avanzado: "avanzado" };
-
-  function describir(v) {
-    const propias = v.aportes === 1 ? "1 respuesta con ideas propias" : `${v.aportes} respuestas con ideas propias`;
-    let t = `Cada alumno responde al menos ${v.preguntas} preguntas y da al menos ${propias} antes del borrador. `
-      + `Si en ${v.techo} turnos no lo logra, avanza igual y el plan queda marcado como débil.`;
-    t += v.adjuntos ? " Los alumnos pueden adjuntar archivos." : " Los alumnos no pueden adjuntar archivos.";
-    t += v.guia === "perfil_del_alumno"
-      ? " La guía de las preguntas sigue el nivel que cada alumno eligió en su perfil."
-      : ` Todas las preguntas se hacen con la guía del nivel ${NIVEL[v.guia]}, sin importar el perfil de cada alumno.`;
-    return t;
-  }
-
-  function actualizar() {
-    if (!frase) return;
-    frase.textContent = describir(valores);
-    frase.classList.remove("cambio");
-    void frase.offsetWidth;            // reinicia el destello
-    frase.classList.add("cambio");
-  }
-
-  document.querySelectorAll("[data-ajuste]").forEach((control) => {
-    const clave = control.dataset.ajuste;
-    control.addEventListener(control.type === "range" ? "input" : "change", () => {
-      if (control.type === "range") {
-        valores[clave] = Number(control.value);
-        const etiqueta = document.querySelector(`[data-valor="${clave}"]`);
-        if (etiqueta) etiqueta.textContent = control.value;
-      } else if (control.type === "checkbox") {
-        valores[clave] = control.checked;
-      } else if (control.checked) {
-        valores[clave] = control.value;
-      }
-      actualizar();
-    });
-  });
+  raiz.classList.add("listo");
 })();

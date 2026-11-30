@@ -1,4 +1,6 @@
 .taste-skill/
+.impeccable/review/
+.impeccable/config.local.json
 *.log
 .DS_Store
 Thumbs.db
