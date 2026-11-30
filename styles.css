@@ -285,10 +285,22 @@ html:not(.js) .selector { display: none; }
 /* ---------------------------------------------------------------- preguntas */
 .preguntas { padding: var(--seccion) var(--margen); background: var(--bg-hondo); }
 .preguntas .seccion__titulo { text-align: center; }
-.preguntas__texto { margin: 48px auto 0; max-width: 980px; columns: 2; column-gap: 56px; }
-.preguntas__texto p { break-inside: avoid; margin-bottom: 24px; color: var(--tinta-2); font-size: 16px; }
-.preguntas__texto b { color: var(--tinta); font-weight: 600; }
-@media (max-width: 860px) { .preguntas__texto { columns: 1; } }
+.preguntas__lista { margin: 48px auto 0; max-width: 760px; display: grid; gap: 10px; }
+.pregunta { background: var(--papel); border-radius: var(--radio); }
+.pregunta summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 56px; padding: 16px 22px; font-weight: 600; font-size: 17px; color: var(--tinta); border-radius: var(--radio);
+}
+.pregunta summary::-webkit-details-marker { display: none; }
+.pregunta summary::after {
+  content: ""; flex: none; width: 10px; height: 10px; margin-right: 4px;
+  border-right: 2px solid var(--tinta-3); border-bottom: 2px solid var(--tinta-3); transform: translateY(-3px) rotate(45deg);
+}
+.pregunta[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.pregunta summary:focus-visible { outline: 2px solid var(--vos); outline-offset: 2px; }
+.pregunta p { margin: 0; padding: 0 22px 20px; color: var(--tinta-2); font-size: 16px; max-width: var(--lectura); }
+@media (hover: hover) { .pregunta summary:hover { color: #fff; } }
+@media (prefers-reduced-motion: no-preference) { .pregunta summary::after { transition: transform 200ms var(--ease-salida); } }
 
 /* ---------------------------------------------------------------- cierre */
 .cierre { background: var(--vos); color: var(--bg); text-align: center; padding: clamp(88px, 11vw, 140px) var(--margen); }
@@ -326,3 +338,21 @@ html:not(.js) .selector { display: none; }
 @keyframes subir { to { transform: none; } }
 @keyframes fundido { from { opacity: 0; } to { opacity: 1; } }
 @keyframes aparecer { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* ---------------------------------------------------------------- cambio de color al pasar a Docentes
+   Los tonos de fondo se corren de indigo a violeta. @property permite que el cambio sea una transicion suave. */
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #0d1021; }
+@property --bg-hondo { syntax: "<color>"; inherits: true; initial-value: #090b18; }
+@property --papel { syntax: "<color>"; inherits: true; initial-value: #141831; }
+@property --papel-2 { syntax: "<color>"; inherits: true; initial-value: #1a1f3c; }
+@property --papel-3 { syntax: "<color>"; inherits: true; initial-value: #232a4e; }
+html[data-publico="docentes"] {
+  --bg: #161029;
+  --bg-hondo: #0f0a1e;
+  --papel: #1e1638;
+  --papel-2: #261d46;
+  --papel-3: #312657;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { transition: --bg 700ms ease, --bg-hondo 700ms ease, --papel 700ms ease, --papel-2 700ms ease, --papel-3 700ms ease; }
+}

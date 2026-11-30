@@ -61,7 +61,7 @@
 
         <div class="bloque">
           <h3 class="bloque__titulo" data-reveal data-i18n="s3_titulo">It starts with your assignment</h3>
-          <p class="bloque__entrada" data-reveal data-i18n="s3_entrada">You write what you have to solve. The agent never answers first: it asks for your plan, and the journey is always in view.</p>
+          <p class="bloque__entrada" data-reveal data-i18n="s3_entrada">You write what you have to solve. The agent never answers first: it asks for your plan.</p>
           <div class="consigna-demo" data-ui data-reveal>
             <p class="consigna__rotulo" data-i18n="k_rotulo">What do you have to solve?</p>
             <p class="consigna__texto" data-i18n="k_texto">Write a history report on the causes of World War I.</p>
@@ -73,8 +73,8 @@
         </div>
 
         <div class="bloque bloque--hondo">
-          <h3 class="bloque__titulo" data-reveal data-i18n="c0_titulo">It all starts as a conversation</h3>
-          <p class="bloque__entrada" data-reveal data-i18n="c0_entrada">You chat with an agent that asks instead of answering, one question at a time. Next to the chat you see your session as it happens: the stage you're in, what's missing to move on and how much of the work is yours.</p>
+          <h3 class="bloque__titulo" data-reveal data-i18n="c0_titulo">Think it through in conversation</h3>
+          <p class="bloque__entrada" data-reveal data-i18n="c0_entrada">The agent asks instead of answering. Next to the chat you can see how you're doing.</p>
           <div class="chat-demo" data-reveal>
             <div class="chat" data-ui aria-label="Example conversation" data-i18n-aria="c0_aria">
               <div class="msj msj--yo"><span class="msj__quien" data-i18n="m_yo">You</span><p data-i18n="m1">I have to write a report on the causes of World War I. Can you just tell me what they were?</p></div>
@@ -257,19 +257,35 @@
     <!-- Preguntas -->
     <section class="preguntas" id="preguntas" aria-labelledby="preguntas-titulo">
       <h2 id="preguntas-titulo" class="seccion__titulo" data-reveal data-i18n="f_titulo">Questions</h2>
-      <div class="preguntas__texto" data-reveal>
-        <p><b data-i18n="f1">Does it do my homework?</b> <span data-i18n="f1_r">No. It helps you think it through: it reviews your plan, asks what is missing and only then builds a draft with you, quoting what you wrote.</span></p>
-        <p><b data-i18n="f2">What if I want the answer right now?</b> <span data-i18n="f2_r">It explains in one line why not and takes you back to your plan. You can close the session at any time; what you can't do is finish without having thought.</span></p>
-        <p><b data-i18n="f3">Who is it for?</b> <span data-i18n="f3_r">Secondary school and university students who use AI and want to understand what they hand in, and schools that want students to use AI without handing over the thinking.</span></p>
-        <p><b data-i18n="f5">Can I upload the assignment material?</b> <span data-i18n="f5_r">Yes: photos, PDFs and Word documents. The agent asks about that text, without solving it for you.</span></p>
-        <p><b data-i18n="f6">What does my teacher see?</b> <span data-i18n="f6_r">Only if your school uses MIND FIRST, and only for that class's tasks: your progress, the chat of those tasks with an AI summary, and whether each criterion shows up. Never your free conversations, your draft or your files. Every time they open a chat it is recorded, and you can see what is shared.</span></p>
-        <p><b data-i18n="f8">What personal data do you ask for?</b> <span data-i18n="f8_r">An email and a password, or the username your school gives you. Please don't write personal or sensitive data in the chat.</span></p>
-        <p><b data-i18n="f9">Does it work on my phone?</b> <span data-i18n="f9_r">Yes. It runs in the browser and can be installed as an app, without going through an app store.</span></p>
-        <p><b data-i18n="f10">Does it search the internet?</b> <span data-i18n="f10_r">No. It works with your assignment, your material and your answers.</span></p>
-        <p><b data-i18n="f12">Does it tell teachers who used AI?</b> <span data-i18n="f12_r">No. The teacher panel never shows AI-use flags or suspicion scores. It shows how much each student thought for themselves, measured against their own work.</span></p>
-        <p><b data-i18n="f13">Can a teacher make the agent stricter?</b> <span data-i18n="f13_r">Within limits. Per class or task, a teacher can ask for more answers with the student's own ideas, more questions or more guidance, but no setting lets the agent solve the task.</span></p>
-        <p><b data-i18n="f14">Can students see their classmates?</b> <span data-i18n="f14_r">No. Each student only sees their own work and progress. There are no rankings or comparisons, for students or for teachers.</span></p>
-        <p><b data-i18n="f11">How does a school get started?</b> <span data-i18n="f11_r">The institution receives its account, adds teachers and students (one by one or from a spreadsheet) and creates the classes. Write to us and we'll set it up together.</span></p>
+      <div class="preguntas__lista" data-reveal>
+        <details class="pregunta">
+          <summary data-i18n="f3">Who is it for?</summary>
+          <p data-i18n="f3_r">Secondary school and university students who use AI and want to understand what they hand in, and schools that want students to use AI without handing over the thinking.</p>
+        </details>
+        <details class="pregunta">
+          <summary data-i18n="f5">Can I upload the assignment material?</summary>
+          <p data-i18n="f5_r">Yes: photos, PDFs and Word documents. The agent asks about that text, without solving it for you.</p>
+        </details>
+        <details class="pregunta">
+          <summary data-i18n="f8">What personal data do you ask for?</summary>
+          <p data-i18n="f8_r">An email and a password, or the username your school gives you. Please don't write personal or sensitive data in the chat.</p>
+        </details>
+        <details class="pregunta">
+          <summary data-i18n="f9">Does it work on my phone?</summary>
+          <p data-i18n="f9_r">Yes. It runs in the browser and can be installed as an app, without going through an app store.</p>
+        </details>
+        <details class="pregunta">
+          <summary data-i18n="f10">Does it search the internet?</summary>
+          <p data-i18n="f10_r">No. It works with your assignment, your material and your answers.</p>
+        </details>
+        <details class="pregunta">
+          <summary data-i18n="f12">Does it tell teachers who used AI?</summary>
+          <p data-i18n="f12_r">No. The teacher panel never shows AI-use flags or suspicion scores. It shows how much each student thought for themselves, measured against their own work.</p>
+        </details>
+        <details class="pregunta">
+          <summary data-i18n="f11">How does a school get started?</summary>
+          <p data-i18n="f11_r">The institution receives its account, adds teachers and students (one by one or from a spreadsheet) and creates the classes. Write to us and we'll set it up together.</p>
+        </details>
       </div>
     </section>
 

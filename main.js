@@ -45,6 +45,7 @@
       }
     });
     if (selector) selector.dataset.activo = String(indice);
+    document.documentElement.dataset.publico = tabs[indice].id === "tab-docentes" ? "docentes" : "alumnos";
     if (foco) tabs[indice].focus();
   }
 

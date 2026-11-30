@@ -52,7 +52,7 @@
       _cuenta: "{n}% de las palabras son tuyas",
 
       s3_titulo: "Todo empieza con tu consigna",
-      s3_entrada: "Escribís lo que tenés que resolver. El agente nunca responde primero: te pide tu plan, y el recorrido siempre está a la vista.",
+      s3_entrada: "Escribís lo que tenés que resolver. El agente nunca responde primero: te pide tu plan.",
       s4_titulo: "Un progreso que se mide contra vos",
       s4_entrada: "Mi progreso muestra cuánto aportaste en cada trabajo: tu índice de participación, tus ideas en el borrador y tu curva de aprendizaje. Nunca te compara con nadie.",
       cap_demo: "Pantallas de la aplicación con una cuenta de demostración y datos sintéticos.",
@@ -63,12 +63,6 @@
       t1_p3: "Podés exportar el avance de cada tarea como planilla de cálculo.",
       t2_titulo: "Mirá quién empezó y cómo va",
                   
-      
-      
-      
-      
-      
-      
       t5_titulo: "Tus estudiantes saben qué ves",
 
       r_titulo: "Lo que el agente nunca va a hacer",
@@ -82,17 +76,15 @@
        r8_t: "Los docentes ven números, nunca lo que escribes.",
 
       f_titulo: "Preguntas",
-      f1: "¿Hace la tarea por mí?", f1_r: "No. Te ayuda a pensarla: revisa tu plan, te pregunta lo que falta y solo después arma un borrador con vos, citando lo que escribiste.",
-      f2: "¿Y si quiero la respuesta ya?", f2_r: "Te explica en una línea por qué no y te devuelve a tu plan. Podés cerrar la sesión cuando quieras; lo que no podés es terminar sin haber pensado.",
+      
       f3: "¿Para quién es?", f3_r: "Para estudiantes de secundaria y universidad que usan IA y quieren entender lo que entregan, y para escuelas que quieren que sus estudiantes usen IA sin delegar el pensamiento.",
             f5: "¿Puedo subir el material de la consigna?", f5_r: "Sí: fotos, PDF y documentos de Word. El agente pregunta sobre ese texto, sin resolverlo por vos.",
-       f6_r: "Solo si tu escuela usa MIND FIRST, y solo de las tareas de esa clase: tu avance, el chat de esas tareas con un resumen hecho con IA, y si aparece cada criterio. Nunca tus conversaciones libres, tu borrador ni tus archivos. Cada vez que abre un chat queda registrado, y vos podés ver qué se comparte.",
+       
       f8: "¿Qué datos personales piden?", f8_r: "Un correo electrónico y una contraseña, o el usuario que te da tu escuela. Te pedimos que no escribas datos personales ni sensibles en el chat.",
       f9: "¿Funciona en el celular?", f9_r: "Sí. Funciona en el navegador y se puede instalar como aplicación, sin pasar por ninguna tienda.",
       f10: "¿Busca en internet?", f10_r: "No. Trabaja con tu consigna, tu material y tus respuestas.",
       f12: "¿Le avisa al docente quién usó IA?", f12_r: "No. El panel docente nunca muestra marcas de uso de IA ni puntuaciones de sospecha. Muestra cuánto pensó cada estudiante por sí mismo, comparado con su propio trabajo.",
-      f13: "¿Un docente puede hacer más exigente al agente?", f13_r: "Dentro de ciertos límites. Por clase o por tarea puede pedir más respuestas con ideas propias, más preguntas o más guía, pero ningún ajuste hace que el agente resuelva la tarea.",
-      f14: "¿Los estudiantes ven a sus compañeros?", f14_r: "No. Cada estudiante ve solo su trabajo y su progreso. No hay rankings ni comparaciones, ni para estudiantes ni para docentes.",
+      
       f11: "¿Cómo empieza una escuela?", f11_r: "La institución recibe su cuenta, registra a docentes y estudiantes (uno por uno o con una planilla) y crea las clases. Escribinos y lo organizamos juntos.",
 
       cierre_titulo: "Tu próxima consigna puede salir distinta.",
@@ -102,8 +94,8 @@
       legal: "© 2026 MIND FIRST. Pensá primero.",
 
             alt_progreso: "La pantalla Mi progreso (en inglés): una curva de aprendizaje que sube de 38 a 80 puntos en ocho sesiones, con una cuenta de demostración.",
-                  c0_titulo: "Todo empieza con una conversación",
-      c0_entrada: "Conversás con un agente que pregunta en lugar de responder, una pregunta a la vez. Al lado del chat ves tu sesión en tiempo real: en qué etapa estás, qué falta para avanzar y cuánto del trabajo es tuyo.",
+                  c0_titulo: "Pensás conversando",
+      c0_entrada: "El agente pregunta en lugar de responder, y al lado del chat ves cómo vas avanzando.",
       c0_aria: "Conversación de ejemplo",
       m_yo: "Vos",
       m_ia: "Agente",
@@ -131,8 +123,7 @@
       nv3: "Los archivos que adjunta",
       r8: "Mostrar tus conversaciones libres a un docente",
       r8_t: "Los docentes solo ven el chat de las tareas de su clase, y cada acceso queda registrado.",
-      f6: "¿Qué ve mi docente?",
-      f6_r: "Solo si tu escuela usa MIND FIRST, y solo de las tareas de esa clase: tu avance, el chat de esas tareas con un resumen hecho con IA, y si aparece cada criterio. Nunca tus conversaciones libres, tu borrador ni tus archivos. Cada vez que abre un chat queda registrado, y vos podés ver qué se comparte.",
+      
       m4: "Tu problema y tu objetivo están claros. Ahora buscá información sobre el sistema de alianzas y el atentado de Sarajevo, y contame qué te pareció lo más importante.",
       p_etapa: "Etapa 4 de 7 · Preguntas",
       p_aportes: "Respuestas con ideas propias",
@@ -207,7 +198,7 @@
       _cuenta: "{n}% das palavras são suas",
 
       s3_titulo: "Tudo começa com o seu enunciado",
-      s3_entrada: "Você escreve o que precisa resolver. O agente nunca responde primeiro: ele pede o seu plano, e o percurso fica sempre à vista.",
+      s3_entrada: "Você escreve o que precisa resolver. O agente nunca responde primeiro: ele pede o seu plano.",
       s4_titulo: "Progresso medido em relação a você",
       s4_entrada: "Meu progresso mostra quanto você contribuiu em cada trabalho: seu índice de participação, suas ideias no rascunho e sua curva de aprendizado. Nunca compara você com ninguém.",
       cap_demo: "Telas do aplicativo com uma conta de demonstração e dados sintéticos.",
@@ -218,12 +209,6 @@
       t1_p3: "Você pode exportar o andamento de cada tarefa como planilha.",
       t2_titulo: "Veja quem começou e como está indo",
                   
-      
-      
-      
-      
-      
-      
       t5_titulo: "Seus estudantes sabem o que você vê",
 
       r_titulo: "O que o agente nunca vai fazer",
@@ -237,17 +222,15 @@
        r8_t: "Os professores veem números, nunca o que você escreve.",
 
       f_titulo: "Perguntas",
-      f1: "Ele faz a minha tarefa?", f1_r: "Não. Ele ajuda você a pensar: revisa o seu plano, pergunta o que falta e só depois monta um rascunho com você, citando o que você escreveu.",
-      f2: "E se eu quiser a resposta agora?", f2_r: "Ele explica em uma linha por que não e leva você de volta ao seu plano. Você pode encerrar a sessão quando quiser; o que não dá é terminar sem ter pensado.",
+      
       f3: "Para quem é?", f3_r: "Para estudantes do ensino médio e da universidade que usam IA e querem entender o que entregam, e para escolas que querem que os estudantes usem IA sem terceirizar o pensamento.",
             f5: "Posso enviar o material do enunciado?", f5_r: "Sim: fotos, PDFs e documentos do Word. O agente pergunta sobre esse texto, sem resolvê-lo por você.",
-       f6_r: "Só se a sua escola usar o MIND FIRST, e só números das tarefas daquela turma: etapa, participação e se você terminou. Nunca o seu chat, o seu rascunho, os seus arquivos ou as suas conversas livres.",
+       
       f8: "Quais dados pessoais vocês pedem?", f8_r: "Um e-mail e uma senha, ou o usuário que a sua escola fornece. Pedimos que você não escreva dados pessoais nem sensíveis no chat.",
       f9: "Funciona no celular?", f9_r: "Sim. Funciona no navegador e pode ser instalado como aplicativo, sem passar por nenhuma loja.",
       f10: "Ele pesquisa na internet?", f10_r: "Não. Ele trabalha com o seu enunciado, o seu material e as suas respostas.",
       f12: "Ele avisa o professor sobre quem usou IA?", f12_r: "Não. O painel do professor nunca mostra marcas de uso de IA nem pontuações de suspeita. Mostra quanto cada estudante pensou por si mesmo, em relação ao próprio trabalho.",
-      f13: "Um professor pode deixar o agente mais exigente?", f13_r: "Dentro de limites. Por turma ou por tarefa, pode pedir mais respostas com ideias próprias, mais perguntas ou mais orientação, mas nenhum ajuste faz o agente resolver a tarefa.",
-      f14: "Os estudantes veem os colegas?", f14_r: "Não. Cada estudante vê só o próprio trabalho e o próprio progresso. Não há rankings nem comparações, nem para estudantes nem para professores.",
+      
       f11: "Como uma escola começa?", f11_r: "A instituição recebe a sua conta, cadastra professores e estudantes (um por um ou com uma planilha) e cria as turmas. Fale com a gente e organizamos juntos.",
 
       cierre_titulo: "Seu próximo trabalho pode sair diferente.",
@@ -257,8 +240,8 @@
       legal: "© 2026 MIND FIRST. Pense primeiro.",
 
             alt_progreso: "A tela Meu progresso (em inglês): uma curva de aprendizado que sobe de 38 para 80 pontos em oito sessões, com uma conta de demonstração.",
-                  c0_titulo: "Tudo começa com uma conversa",
-      c0_entrada: "Você conversa com um agente que pergunta em vez de responder, uma pergunta por vez. Ao lado do chat, você acompanha a sua sessão em tempo real: em que etapa está, o que falta para avançar e quanto do trabalho é seu.",
+                  c0_titulo: "Você pensa conversando",
+      c0_entrada: "O agente pergunta em vez de responder, e ao lado do chat você vê como está avançando.",
       c0_aria: "Conversa de exemplo",
       m_yo: "Você",
       m_ia: "Agente",
@@ -286,8 +269,7 @@
       nv3: "Os arquivos que ele anexa",
       r8: "Mostrar suas conversas livres a um professor",
       r8_t: "Os professores só veem o chat das tarefas da turma deles, e cada acesso fica registrado.",
-      f6: "O que o meu professor vê?",
-      f6_r: "Só se a sua escola usar o MIND FIRST, e só das tarefas daquela turma: seu andamento, o chat dessas tarefas com um resumo feito com IA e se cada critério aparece. Nunca suas conversas livres, seu rascunho ou seus arquivos. Cada vez que o professor abre um chat, isso fica registrado, e você pode ver o que é compartilhado.",
+      
       m4: "Seu problema e seu objetivo estão claros. Agora pesquise sobre o sistema de alianças e o atentado de Sarajevo e me conte o que você achou mais importante.",
       p_etapa: "Etapa 4 de 7 · Perguntas",
       p_aportes: "Respostas com ideias próprias",
