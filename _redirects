@@ -1,4 +1,3 @@
-# Cloudflare Pages / Workers Static Assets: el boton "Ir a la aplicacion" apunta a /ai.
-# REEMPLAZAR app.DOMINIO por el subdominio real de la app (por ejemplo app.mindfirst.com.ar).
-/ai      https://app.DOMINIO/  302
-/ai/*    https://app.DOMINIO/  302
+# Atajo: /ai lleva a la aplicacion (los botones ya apuntan directo a la app).
+/ai      https://mindfirst.policloudservices.ipm.edu.ar/  302
+/ai/*    https://mindfirst.policloudservices.ipm.edu.ar/  302

@@ -31,7 +31,7 @@ Para probar o compartir un idioma concreto: `/?lang=en`, `/?lang=es`, `/?lang=pt
 
 | Dónde | Qué | Por qué |
 |---|---|---|
-| `_redirects` | `app.DOMINIO` → el subdominio real de la app (ej. `app.mindfirst.com.ar`) | El botón "Go to the app" apunta a `/ai` |
+| `_redirects` | Listo: `/ai` redirige a https://mindfirst.policloudservices.ipm.edu.ar/ | Los botones "Go to the app" apuntan directo a la app |
 | `index.html` (1 vez) | `contacto@mindfirst.example` → el mail de contacto | "MIND FIRST for my school" |
 
 ## Probar en local
