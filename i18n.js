@@ -1,5 +1,6 @@
 // MIND FIRST — landing en tres idiomas. El HTML viene en ingles (y es el respaldo para cualquier otro idioma);
-// este archivo lo pasa a espanol o portugues segun el idioma del navegador, sin selector (decision de producto).
+// este archivo lo pasa a espanol o portugues segun el idioma del navegador. Un boton en la barra permite pasar a
+// ingles y volver al idioma detectado (?lang=en / sin parametro).
 // Terminos alineados con los catalogos de la app (Frontend/i18n/es.json y pt.json): etapas, "Mi progreso", etc.
 (() => {
   const TEXTOS = {
@@ -323,6 +324,24 @@
     document.querySelectorAll('a[href^="mailto:"]').forEach((a) => {
       a.href = a.href.replace(/subject=[^&]*/, `subject=${encodeURIComponent(t.cierre_escuelas)}`);
     });
+  }
+  // Boton de idioma: en espanol o portugues ofrece "English"; en ingles elegido a mano, ofrece volver al detectado.
+  const boton = document.getElementById("cambiar-idioma");
+  if (boton) {
+    const NOMBRES = { es: "Español", pt: "Português" };
+    const delNavegador = (navigator.languages || [navigator.language || ""])
+      .map((x) => String(x).split("-")[0].toLowerCase())
+      .find((x) => x === "es" || x === "pt" || x === "en");
+    const destino = idioma !== "en" ? "en" : NOMBRES[delNavegador] ? delNavegador : null;
+    if (destino) {
+      const url = new URL(location.href);
+      if (destino === "en") url.searchParams.set("lang", "en"); else url.searchParams.delete("lang");
+      boton.href = url.pathname + url.search + url.hash;
+      boton.textContent = destino === "en" ? "English" : NOMBRES[destino];
+      boton.lang = destino;
+      boton.hreflang = destino;
+      boton.hidden = false;
+    }
   }
   raiz.classList.remove("traduciendo");
 })();
