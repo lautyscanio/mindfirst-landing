@@ -5,7 +5,8 @@
   if (!raiz) return;
   const L = window.MFLanding || { texto: (k, v) => (v && v.n) || "" };
   const reducido = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const $ = (s) => raiz.querySelector(s);
+  const alumno = raiz.querySelector('[data-panel="alumno"]');
+  const $ = (s) => alumno.querySelector(s);
 
   // ---------------------------------------------------------------- datos (8 sesiones de un mismo estudiante)
   const DATOS = {
@@ -115,7 +116,7 @@
     contar($(".an__ideas-tuyas"), ideas, "%");
     contar($(".an__ideas-ia"), 100 - ideas, "%");
     $(".an__barra-tuya").style.transform = `scaleX(${ideas / 100})`;
-    raiz.querySelectorAll(".an__etapas i").forEach((el, k) => el.classList.toggle("on", k < ETAPA[i]));
+    alumno.querySelectorAll(".an__etapas i").forEach((el, k) => el.classList.toggle("on", k < ETAPA[i]));
     $(".an__etapa-nombre").textContent = `E${ETAPA[i]} · ${nombreEtapa(ETAPA[i])}`;
     const delta = $(".an__delta");
     if (i === 0) { delta.textContent = L.texto("_an_primera"); delta.dataset.signo = "0"; }
@@ -166,8 +167,7 @@
   botonesMetrica.forEach((b) => b.addEventListener("click", () => cambiarMetrica(b.dataset.metrica)));
 
   // ---------------------------------------------------------------- profundidad 3D: el panel sigue al puntero (con resorte)
-  const escena = $(".an__escena");
-  const panel = $(".an__panel");
+  const escena = raiz.querySelector(".an__escena");
   const puedeInclinar = window.matchMedia("(hover: hover) and (pointer: fine)");
   let objetivo = { x: 0, y: 0 }, actual = { x: 0, y: 0 }, vel = { x: 0, y: 0 }, bucle = null;
   function resorte() {
@@ -176,6 +176,7 @@
       vel[eje] = (vel[eje] + fuerza) * 0.78;                  // amortiguacion
       actual[eje] += vel[eje];
     }
+    const panel = escena.querySelector(".an__panel:not([hidden])");
     panel.style.transform = `rotateX(${actual.y.toFixed(2)}deg) rotateY(${actual.x.toFixed(2)}deg)`;
     const quieto = Math.abs(objetivo.x - actual.x) + Math.abs(objetivo.y - actual.y) + Math.abs(vel.x) + Math.abs(vel.y) < 0.01;
     bucle = quieto ? null : requestAnimationFrame(resorte);
@@ -200,4 +201,124 @@
     const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { dibujar(); io.disconnect(); } }, { threshold: 0.35 });
     io.observe(raiz);
   }
+})();
+
+// ---------------------------------------------------------------- vista del docente: la clase entera, por etapa
+(() => {
+  const raiz = document.getElementById("analitica");
+  if (!raiz) return;
+  const L = window.MFLanding || { texto: () => "" };
+  const reducido = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const panelClase = raiz.querySelector('[data-panel="docente"]');
+  const paneles = { alumno: raiz.querySelector('[data-panel="alumno"]'), docente: panelClase };
+
+  // [nombre, etapa (0 = sin empezar), participacion, ideas propias en el borrador, dias desde la ultima actividad]
+  const CLASE = [
+    ["Ana Torres", 7, 78, 70, 1], ["Ben Carter", 3, 41, 0, 2], ["Camila Rocha", 7, 85, 74, 0], ["Daniel Kim", 0, 0, 0, null],
+    ["Elena Petrova", 6, 69, 58, 0], ["Felipe Souza", 4, 52, 0, 1], ["Grace Okoye", 7, 81, 72, 1], ["Hugo Martin", 2, 38, 0, 3],
+    ["Isabel Cruz", 7, 74, 66, 2], ["Jamal Hassan", 5, 60, 49, 0], ["Julia Becker", 0, 0, 0, null], ["Kenji Sato", 7, 70, 63, 1],
+    ["Laura Méndez", 4, 57, 0, 0], ["Liam Okafor", 6, 72, 61, 0], ["Lucía Aguirre", 7, 88, 79, 0], ["Mateo Rossi", 1, 30, 0, 4],
+    ["Mia Fischer", 5, 63, 52, 1], ["Nina Kowalski", 7, 76, 68, 2], ["Omar Haddad", 3, 46, 0, 1], ["Paula Gómez", 6, 66, 55, 0],
+    ["Rafael Lima", 7, 71, 60, 1], ["Sara Cohen", 0, 0, 0, null], ["Tomás Ruiz", 4, 49, 0, 2], ["Zoe Laurent", 7, 79, 71, 0],
+  ];
+  const estadoDe = (etapa) => (etapa === 0 ? 0 : etapa <= 4 ? 1 : etapa <= 6 ? 2 : 3);
+  const nivelDe = (p) => (p === 0 ? 0 : p < 45 ? 1 : p < 60 ? 2 : p < 75 ? 3 : 4);
+  const iniciales = (n) => n.split(" ").map((x) => x[0]).join("");
+  const nombreEstado = (e) => panelClase.querySelector(`[data-filtro="${e}"]`).textContent;
+  const nombreEtapa = (n) => { const el = document.querySelector(`[data-i18n="e${n}"]`); return el ? el.textContent : ""; };
+  const q = (s) => panelClase.querySelector(s);
+
+  // fichas en el tablero
+  const botones = CLASE.map(([nombre, etapa, part], i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = `alumno nivel-${nivelDe(part)}`;
+    b.textContent = iniciales(nombre);
+    b.dataset.estado = String(estadoDe(etapa));
+    b.setAttribute("aria-label", `${nombre}: ${nombreEstado(estadoDe(etapa))}${etapa ? `, E${etapa}` : ""}`);
+    b.addEventListener("click", () => elegir(i));
+    b.addEventListener("focus", () => elegir(i));
+    b.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") elegir(i); });
+    q(`.clase__pila[data-etapa="${etapa}"]`).append(b);
+    return b;
+  });
+
+  // ficha del alumno elegido
+  let elegido = -1;
+  function elegir(i) {
+    if (i === elegido) return;
+    elegido = i;
+    const [nombre, etapa, part, ideas, dias] = CLASE[i];
+    botones.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+    q(".ficha__avatar").textContent = iniciales(nombre);
+    q(".ficha__nombre").textContent = nombre;
+    q(".ficha__estado").textContent = nombreEstado(estadoDe(etapa));
+    q(".ficha__etapa").textContent = etapa ? `E${etapa} · ${nombreEtapa(etapa)}` : "—";
+    panelClase.querySelectorAll(".an__etapas i").forEach((el, k) => el.classList.toggle("on", k < etapa));
+    q(".ficha__part").textContent = etapa ? String(part) : "—";
+    q(".ficha__barra-part").style.transform = `scaleX(${part / 100})`;
+    const conBorrador = etapa >= 5;
+    q(".ficha__ideas").textContent = conBorrador ? `${ideas}%` : "—";
+    q(".ficha__barra-ideas").style.transform = `scaleX(${conBorrador ? ideas / 100 : 0})`;
+    q(".ficha__barra-ideas").parentElement.classList.toggle("an__barra--sola", !conBorrador);
+    q(".ficha__act").textContent = dias === null ? L.texto("_cl_nunca") : dias === 0 ? L.texto("_cl_hoy") : dias === 1 ? L.texto("_cl_ayer") : L.texto("_cl_dias", { n: dias });
+  }
+
+  // filtros por estado: atenuan al resto, nunca reordenan
+  const filtros = [...panelClase.querySelectorAll("[data-filtro]")];
+  filtros.forEach((f) => f.addEventListener("click", () => {
+    filtros.forEach((x) => x.setAttribute("aria-pressed", String(x === f)));
+    const quiere = f.dataset.filtro;
+    botones.forEach((b) => b.classList.toggle("tenue", quiere !== "todos" && b.dataset.estado !== quiere));
+    if (quiere !== "todos" && botones[elegido].dataset.estado !== quiere) {
+      const primero = botones.findIndex((b) => b.dataset.estado === quiere);
+      if (primero >= 0) elegir(primero);
+    }
+  }));
+
+  // indicadores
+  const empezaron = CLASE.filter((a) => a[1] > 0);
+  const KPI = {
+    empezaron: empezaron.length,
+    borrador: CLASE.filter((a) => a[1] >= 5).length,
+    terminaron: CLASE.filter((a) => a[1] === 7).length,
+    participacion: Math.round(empezaron.reduce((n, a) => n + a[2], 0) / empezaron.length),
+  };
+  const kpis = [...panelClase.querySelectorAll("[data-kpi]")];
+  kpis.forEach((el) => { el.textContent = String(KPI[el.dataset.kpi]); });
+  function contarKpis() {
+    if (reducido.matches) return;
+    const t0 = performance.now();
+    const paso = (t) => {
+      const k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3);
+      kpis.forEach((el) => { el.textContent = String(Math.round(KPI[el.dataset.kpi] * e)); });
+      if (k < 1) requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  }
+
+  // ---------------------------------------------------------------- cambiar de vista (alumno | docente)
+  let vistaDocenteVista = false;
+  const botonesVista = [...raiz.querySelectorAll("[data-vista]")];
+  function verVista(v) {
+    if (raiz.dataset.vistaPanel === v) return;
+    raiz.dataset.vistaPanel = v;
+    botonesVista.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.vista === v)));
+    for (const [k, p] of Object.entries(paneles)) p.hidden = k !== v;
+    const nuevo = paneles[v];
+    if (!reducido.matches) {
+      nuevo.animate([{ opacity: 0, filter: "blur(4px)", translate: "0 10px" }, { opacity: 1, filter: "blur(0)", translate: "0 0" }],
+        { duration: 340, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+    }
+    if (v === "docente" && !vistaDocenteVista) {
+      vistaDocenteVista = true;
+      contarKpis();
+      if (!reducido.matches) {
+        botones.forEach((b, i) => b.animate([{ opacity: 0, transform: "scale(0.6)" }, { opacity: 1, transform: "none" }],
+          { duration: 420, delay: 120 + i * 22, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards" }));
+      }
+    }
+  }
+  botonesVista.forEach((b) => b.addEventListener("click", () => verVista(b.dataset.vista)));
+  elegir(CLASE.findIndex((a) => a[0] === "Liam Okafor"));
 })();

@@ -1,9 +1,10 @@
-// MIND FIRST — landing. Sin dependencias. Sin JavaScript la pagina se lee entera: los dos caminos (estudiantes y
-// docentes) quedan visibles uno debajo del otro; este script los convierte en pestañas.
+// MIND FIRST — landing. Sin dependencias. Sin JavaScript la pagina se lee entera; esto agrega las interacciones.
+// Movimiento: solo transform/opacity/filter; todo se apaga con prefers-reduced-motion.
 (() => {
   const L = window.MFLanding || { idioma: "en", texto: (_, v) => `${(v && v.n) || ""}% of the words are yours` };
   const raiz = document.documentElement;
   const reducido = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const conMouse = window.matchMedia("(hover: hover) and (pointer: fine)");
 
   // ---------------------------------------------------------------- entradas al hacer scroll (una vez)
   function prepararEntradas(contenedor) {
@@ -23,49 +24,116 @@
     });
   }, 1800));
 
-  // ---------------------------------------------------------------- estudiantes | docentes
-  const tabs = [...document.querySelectorAll('[role="tab"]')];
-  const paneles = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
-  const selector = document.querySelector(".selector");
-
-  function elegir(indice, { foco = false } = {}) {
-    tabs.forEach((t, i) => {
-      const activo = i === indice;
-      t.setAttribute("aria-selected", String(activo));
-      t.tabIndex = activo ? 0 : -1;
-      const panel = paneles[i];
-      if (activo && panel.hidden) {
-        panel.hidden = false;
-        panel.classList.remove("panel--entra");
-        void panel.offsetWidth;                    // reinicia la transicion de entrada
-        panel.classList.add("panel--entra");
-        prepararEntradas(panel);
-      } else if (!activo) {
-        panel.hidden = true;
-      }
-    });
-    if (selector) selector.dataset.activo = String(indice);
-    document.documentElement.dataset.publico = tabs[indice].id === "tab-docentes" ? "docentes" : "alumnos";
-    if (foco) tabs[indice].focus();
+  // ---------------------------------------------------------------- el fondo se corre a violeta en Docentes y Escuelas
+  const tonos = [...document.querySelectorAll("[data-tono]")];
+  if (tonos.length && "IntersectionObserver" in window) {
+    const activas = new Set();
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? activas.add(e.target) : activas.delete(e.target)));
+      raiz.dataset.publico = activas.size ? "docentes" : "alumnos";
+    }, { rootMargin: "-45% 0px -45% 0px" });
+    tonos.forEach((s) => io.observe(s));
   }
 
-  tabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => elegir(i));
-    tab.addEventListener("keydown", (e) => {
-      const paso = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if (e.key === "Home") { e.preventDefault(); elegir(0, { foco: true }); return; }
-      if (e.key === "End") { e.preventDefault(); elegir(tabs.length - 1, { foco: true }); return; }
-      if (!paso) return;
-      e.preventDefault();
-      elegir((i + paso + tabs.length) % tabs.length, { foco: true });
+  // ---------------------------------------------------------------- cifras que cuentan al aparecer
+  function contar(el, hasta, sufijo, dur = 1300) {
+    const t0 = performance.now();
+    const paso = (t) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+      el.textContent = `${Math.round(hasta * e)}${sufijo}`;
+      if (k < 1) requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  }
+  const cifras = [...document.querySelectorAll("[data-contar]")];
+  if (cifras.length && "IntersectionObserver" in window && !reducido.matches) {
+    cifras.forEach((el) => { el.textContent = `0${el.dataset.sufijo || ""}`; });
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        contar(e.target, Number(e.target.dataset.contar), e.target.dataset.sufijo || "");
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.6 });
+    cifras.forEach((el) => io.observe(el));
+  }
+
+  // ---------------------------------------------------------------- mismo pedido, dos respuestas
+  const dif = document.querySelector(".dif");
+  if (dif) {
+    const botones = [...dif.querySelectorAll(".dif__selector button")];
+    const respuestas = { chat: dif.querySelector(".dif__r--chat"), mf: dif.querySelector(".dif__r--mf") };
+    respuestas.mf.hidden = false;
+    const poner = (quien) => {
+      dif.dataset.quien = quien;
+      botones.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.quien === quien)));
+      for (const [k, r] of Object.entries(respuestas)) {
+        const activa = k === quien;
+        r.classList.toggle("fuera", !activa);
+        r.inert = !activa;
+        r.setAttribute("aria-hidden", String(!activa));
+      }
+    };
+    botones.forEach((b) => b.addEventListener("click", () => poner(b.dataset.quien)));
+    poner("chat");
+  }
+
+  // ---------------------------------------------------------------- reglas: el interruptor no se deja apagar
+  document.querySelectorAll(".regla").forEach((regla) => {
+    const boton = regla.querySelector(".candado");
+    const msj = regla.querySelector(".regla__msj");
+    let reloj;
+    boton.addEventListener("click", () => {
+      if (!reducido.matches) {
+        boton.animate(
+          [{ transform: "none" }, { transform: "translateX(-5px)" }, { transform: "translateX(4px)" }, { transform: "translateX(-2px)" }, { transform: "none" }],
+          { duration: 360, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+      }
+      msj.hidden = false;
+      clearTimeout(reloj);
+      reloj = setTimeout(() => { msj.hidden = true; }, 2600);
     });
   });
 
-  // Enlaces "Para estudiantes / Para docentes" del menu y el pie: abren su camino y bajan hasta el selector
-  document.querySelectorAll("[data-abre]").forEach((a) => {
-    a.addEventListener("click", () => elegir(a.dataset.abre === "docentes" ? 1 : 0));
+  // ---------------------------------------------------------------- luz que sigue al puntero en las tarjetas
+  document.querySelectorAll(".tarjeta, .cita, .regla, .cifra, .arranque li").forEach((el) => {
+    el.dataset.foco = "";
+    el.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
   });
-  elegir(location.hash === "#docentes" ? 1 : 0);
+
+  // ---------------------------------------------------------------- portada: la pila 3D sigue al puntero (con resorte)
+  const pila = document.querySelector(".escenario__pila");
+  const portada = document.querySelector(".portada");
+  if (pila && portada) {
+    let objetivo = { x: 0, y: 0 }, actual = { x: 0, y: 0 }, vel = { x: 0, y: 0 }, bucle = null;
+    const resorte = () => {
+      for (const eje of ["x", "y"]) {
+        vel[eje] = (vel[eje] + (objetivo[eje] - actual[eje]) * 0.06) * 0.8;
+        actual[eje] += vel[eje];
+      }
+      pila.style.transform = `rotateX(${(8 + actual.y).toFixed(2)}deg) rotateY(${actual.x.toFixed(2)}deg)`;
+      const quieto = Math.abs(objetivo.x - actual.x) + Math.abs(objetivo.y - actual.y) + Math.abs(vel.x) + Math.abs(vel.y) < 0.01;
+      bucle = quieto ? null : requestAnimationFrame(resorte);
+    };
+    const mover = () => { if (!bucle) bucle = requestAnimationFrame(resorte); };
+    const ancho = window.matchMedia("(min-width: 861px)");
+    portada.addEventListener("pointermove", (e) => {
+      if (!conMouse.matches || reducido.matches || !ancho.matches || e.pointerType !== "mouse") return;
+      const r = pila.getBoundingClientRect();
+      objetivo = {
+        x: Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2))) * 9,
+        y: -Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / innerHeight)) * 7,
+      };
+      mover();
+    });
+    portada.addEventListener("pointerleave", () => { objetivo = { x: 0, y: 0 }; mover(); });
+    ancho.addEventListener("change", () => { if (!ancho.matches) pila.style.transform = ""; });
+  }
 
   // ---------------------------------------------------------------- el borrador cita tus palabras
   const entrada = document.getElementById("mi-respuesta");
