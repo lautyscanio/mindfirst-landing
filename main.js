@@ -157,6 +157,24 @@
   if (verAutoria && borrador) verAutoria.addEventListener("change", () => borrador.classList.toggle("sin-marcas", !verAutoria.checked));
   recontar();
 
+  // ---------------------------------------------------------------- se adapta: la misma pregunta en tres niveles
+  const adapta = document.querySelector(".adapta__caja");
+  if (adapta) {
+    const niveles = [...adapta.querySelectorAll("[data-nivel]")];
+    const preguntas = [...adapta.querySelectorAll("[data-q]")];
+    niveles.forEach((b) => b.addEventListener("click", () => {
+      niveles.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      preguntas.forEach((q) => {
+        const ver = q.dataset.q === b.dataset.nivel;
+        if (ver && q.hidden && !reducido.matches) {
+          q.animate([{ opacity: 0, filter: "blur(3px)", transform: "translateY(4px)" }, { opacity: 1, filter: "blur(0)", transform: "none" }],
+            { duration: 260, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+        }
+        q.hidden = !ver;
+      });
+    }));
+  }
+
   // ---------------------------------------------------------------- contacto: ventana con Gmail, Outlook, app de correo o copiar
   // (un mailto: solo no hace nada si la computadora no tiene una app de correo configurada)
   const ventana = document.getElementById("contacto-ventana");

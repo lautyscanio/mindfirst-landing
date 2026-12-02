@@ -794,3 +794,14 @@ html[data-publico="docentes"] {
     .contacto[open]::backdrop { opacity: 0; }
   }
 }
+
+/* ---------------------------------------------------------------- se adapta a cada alumno */
+.adapta .ceja { display: flex; justify-content: center; }
+.adapta__caja { margin: 44px auto 0; max-width: 760px; padding: 26px; border-radius: 22px; background: var(--papel); outline: 1px solid var(--linea); outline-offset: -1px; text-align: left; display: grid; gap: 18px; }
+.adapta__sellos { margin: 0; justify-content: center; }
+.adapta__niveles { justify-self: center; }
+.adapta__msj { max-width: 100%; }
+.adapta__msj p { background: var(--papel-2); }
+.adapta__nota { display: flex; gap: 10px; align-items: baseline; font-size: 14px; color: var(--tinta-3); }
+.adapta__nota::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ia); transform: translateY(-1px); }
+@media (max-width: 520px) { .adapta__caja { padding: 18px; } .adapta__niveles { width: 100%; } .adapta__niveles button { flex: 1; padding: 0 6px; } }
