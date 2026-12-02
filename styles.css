@@ -809,3 +809,7 @@ html[data-publico="docentes"] {
 /* chat de la comparacion: las opciones A, B y C van en lineas separadas */
 .dif__r--mf .msj p { white-space: pre-line; }
 .dif__r--mf .msj--ia { max-width: 92%; }
+
+/* la respuesta que no se ve no ocupa lugar: la ventana mide lo que mide la respuesta activa */
+.dif__respuestas { position: relative; }
+.dif__r.fuera { position: absolute; inset: 0 0 auto 0; }

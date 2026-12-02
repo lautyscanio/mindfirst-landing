@@ -64,7 +64,9 @@
     const botones = [...dif.querySelectorAll(".dif__selector button")];
     const respuestas = { chat: dif.querySelector(".dif__r--chat"), mf: dif.querySelector(".dif__r--mf") };
     respuestas.mf.hidden = false;
+    const caja = dif.querySelector(".dif__respuestas");
     const poner = (quien) => {
+      const antes = caja.offsetHeight;
       dif.dataset.quien = quien;
       botones.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.quien === quien)));
       for (const [k, r] of Object.entries(respuestas)) {
@@ -72,6 +74,12 @@
         r.classList.toggle("fuera", !activa);
         r.inert = !activa;
         r.setAttribute("aria-hidden", String(!activa));
+      }
+      // la caja toma el alto de la respuesta visible (la otra queda fuera del flujo) y se acomoda suave
+      const despues = caja.offsetHeight;
+      if (antes && antes !== despues && !reducido.matches) {
+        caja.animate([{ height: `${antes}px`, overflow: "hidden" }, { height: `${despues}px`, overflow: "hidden" }],
+          { duration: 320, easing: "cubic-bezier(0.77, 0, 0.175, 1)" });
       }
     };
     botones.forEach((b) => b.addEventListener("click", () => poner(b.dataset.quien)));

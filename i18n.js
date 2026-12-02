@@ -290,7 +290,7 @@
       dm2: "La A. No entiendo cómo un solo asesinato terminó en una guerra mundial.",
       dm3: "Esa es una gran pregunta para guiar tu informe. Te tiro una punta: Austria-Hungría le dio un ultimátum a Serbia, Rusia salió a defenderla y Alemania ya tenía un plan para atacar a Francia si Rusia se movilizaba. Entonces: ¿el asesinato fue la causa, o solo la chispa que prendió algo que ya estaba armado? Contame qué pensás y con qué lo defenderías.",
       dm4: "Para mí fue la chispa. Las alianzas ya estaban; cualquier conflicto iba a terminar igual.",
-      dm5: "Ahí tenés una postura, y es tuya. Para que sea sólida: hay historiadores que sostienen lo contrario, que en julio de 1914 la guerra todavía se podía evitar. ¿Qué les responderías?",
+      dm5: "Ahí tenés una postura, y es tuya. Para que sea sólida, buscá qué pasó en la «crisis de julio» de 1914: hay historiadores que dicen que ese mes la guerra todavía se podía evitar. Traeme un dato que apoye tu postura, o uno que la ponga en duda, y lo sumamos al informe.",
     },
     pt: {
       _titulo: "MIND FIRST · Pare de depender da IA. Sem deixar de usá-la.",
@@ -578,7 +578,7 @@
       dm2: "A A. Não entendo como um único assassinato virou uma guerra mundial.",
       dm3: "Essa é uma ótima pergunta para guiar o seu trabalho. Uma pista: a Áustria-Hungria deu um ultimato à Sérvia, a Rússia saiu em defesa da Sérvia e a Alemanha já tinha um plano para atacar a França se a Rússia se mobilizasse. Então: o assassinato foi a causa ou só a faísca que acendeu algo que já estava armado? Me conta o que você acha e como defenderia isso.",
       dm4: "Para mim foi a faísca. As alianças já existiam; qualquer conflito ia terminar igual.",
-      dm5: "Agora você tem uma posição, e ela é sua. Para deixá-la sólida: alguns historiadores defendem o contrário, que em julho de 1914 a guerra ainda podia ser evitada. O que você responderia a eles?",
+      dm5: "Agora você tem uma posição, e ela é sua. Para deixá-la sólida, pesquise o que aconteceu na «crise de julho» de 1914: alguns historiadores dizem que naquele mês a guerra ainda podia ser evitada. Me traga um dado que apoie sua posição, ou um que a coloque em dúvida, e a gente inclui no trabalho.",
     },
   };
 
