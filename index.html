@@ -32,7 +32,11 @@
         <a href="#para-quien" data-abre="docentes" data-i18n="nav_docentes">For teachers</a>
         <a href="#preguntas" data-i18n="nav_faq">FAQ</a>
       </nav>
-      <a class="idioma" id="cambiar-idioma" href="?lang=en" hidden></a>
+      <nav class="idiomas" aria-label="Language" data-i18n-aria="idiomas_aria">
+        <a href="?lang=en" lang="en" hreflang="en" data-idioma="en">EN</a>
+        <a href="?lang=es" lang="es" hreflang="es" data-idioma="es">ES</a>
+        <a href="?lang=pt" lang="pt" hreflang="pt" data-idioma="pt">PT</a>
+      </nav>
       <a class="boton boton--chico" href="https://mindfirst.policloudservices.ipm.edu.ar/" data-i18n="ir_app">Go to the app</a>
     </div>
   </header>
@@ -154,12 +158,76 @@
         <div class="bloque">
           <h3 class="bloque__titulo" data-reveal data-i18n="s4_titulo">Progress measured against yourself</h3>
           <p class="bloque__entrada" data-reveal data-i18n="s4_entrada">My progress shows how much you contributed to each piece of work: your participation index, your ideas in the draft and your learning curve. It never compares you with anyone.</p>
-          <figure class="captura" data-reveal>
-            <picture><source media="(max-width: 640px)" srcset="assets/app/my-progress-movil.webp" />
-            <img src="assets/app/my-progress.webp" width="1132" height="540" loading="lazy" data-i18n-alt="alt_progreso"
-                 alt="The My progress screen: a learning curve that rises from 38 to 80 points over eight sessions, with a demo account." /></picture>
-            <figcaption data-i18n="cap_demo">Screens from the app with a demo account and synthetic data.</figcaption>
-          </figure>
+          <div class="analitica" id="analitica" data-reveal>
+            <div class="an__escena">
+              <div class="an__panel">
+                <div class="an__cab">
+                  <div>
+                    <p class="an__rotulo" data-i18n="an_rotulo">My progress</p>
+                    <p class="an__sub" data-i18n="an_sub">Demo account · 8 sessions</p>
+                  </div>
+                  <div class="an__metricas" role="group" aria-label="Choose what to see" data-i18n-aria="an_metricas_aria">
+                    <button type="button" data-metrica="ip" aria-pressed="true" data-i18n="m_ip">Participation</button>
+                    <button type="button" data-metrica="ideas" aria-pressed="false" data-i18n="m_ideas">Own ideas</button>
+                    <button type="button" data-metrica="palabras" aria-pressed="false" data-i18n="m_palabras">Your words</button>
+                  </div>
+                </div>
+                <div class="an__cuerpo">
+                  <div class="an__grafico">
+                    <div class="an__lienzo">
+                      <svg viewBox="0 0 640 280" role="img" aria-label="Learning curve over eight sessions" data-i18n-aria="an_aria">
+                        <defs>
+                          <linearGradient id="an-relleno" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#7f9fd4" stop-opacity="0.38" />
+                            <stop offset="1" stop-color="#7f9fd4" stop-opacity="0" />
+                          </linearGradient>
+                        </defs>
+                        <g class="an__rejilla">
+                          <line x1="44" x2="616" y1="24" y2="24" /><line x1="44" x2="616" y1="77" y2="77" /><line x1="44" x2="616" y1="130" y2="130" /><line x1="44" x2="616" y1="183" y2="183" /><line x1="44" x2="616" y1="236" y2="236" />
+                        </g>
+                        <g class="an__eje-y">
+                          <text x="30" y="28">100</text><text x="30" y="81">75</text><text x="30" y="134">50</text><text x="30" y="187">25</text><text x="30" y="240">0</text>
+                        </g>
+                        <g class="an__eje-x">
+                          <text x="44" y="266">S1</text><text x="125.7" y="266">S2</text><text x="207.4" y="266">S3</text><text x="289.1" y="266">S4</text><text x="370.9" y="266">S5</text><text x="452.6" y="266">S6</text><text x="534.3" y="266">S7</text><text x="616" y="266">S8</text>
+                        </g>
+                        <path class="an__area" d="" />
+                        <path class="an__linea" d="" pathLength="1" />
+                      </svg>
+                      <span class="an__guia" aria-hidden="true"></span>
+                      <div class="an__marcas"></div>
+                      <p class="an__globo" aria-hidden="true"><span class="an__globo-valor">80</span></p>
+                    </div>
+                  </div>
+                  <div class="an__detalle" aria-live="polite">
+                    <p class="an__sesion">Session 8</p>
+                    <div class="an__anillo">
+                      <svg viewBox="0 0 128 128" aria-hidden="true">
+                        <circle class="an__anillo-fondo" cx="64" cy="64" r="52" />
+                        <circle class="an__anillo-valor" cx="64" cy="64" r="52" />
+                      </svg>
+                      <p><span class="an__ip">80</span><small data-i18n="an_indice">Participation index</small></p>
+                    </div>
+                    <div class="an__bloque">
+                      <p class="an__fila"><span data-i18n="an_ideas_t">Your ideas in the draft</span></p>
+                      <span class="an__barra"><i class="an__barra-tuya"></i></span>
+                      <p class="an__fila an__fila--chica"><span><b class="an__ideas-tuyas">68%</b> <span data-i18n="an_tuyo">You</span></span><span><b class="an__ideas-ia">32%</b> <span data-i18n="an_ia">AI</span></span></p>
+                    </div>
+                    <div class="an__bloque">
+                      <p class="an__fila"><span data-i18n="an_etapa">Furthest stage</span></p>
+                      <span class="an__etapas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                      <p class="an__etapa-nombre">E7</p>
+                    </div>
+                    <p class="an__delta" data-signo="1"></p>
+                  </div>
+                </div>
+                <p class="an__explica" data-explica="ip" data-i18n="an_ex_ip">Participation index: how much of each answer comes from your own thinking, from 0 to 100. Answers with your own ideas count most; a bare “ok” counts for nothing.</p>
+                <p class="an__explica" data-explica="ideas" data-i18n="an_ex_ideas" hidden>Own ideas: the share of the final draft that quotes what you wrote. The rest is what the AI added, and it is marked.</p>
+                <p class="an__explica" data-explica="palabras" data-i18n="an_ex_palabras" hidden>Your words: how much you wrote in each session. More isn't always better, but the trend shows how involved you were.</p>
+              </div>
+            </div>
+          </div>
+          <p class="demo__nota demo__nota--centro" data-i18n="an_nota">Illustrative example with synthetic data. In the app, every number comes from your own sessions.</p>
         </div>
       </div>
 
@@ -319,5 +387,6 @@
 
   <script src="i18n.js"></script>
   <script src="main.js" defer></script>
+  <script src="analitica.js" defer></script>
 </body>
 </html>

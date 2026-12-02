@@ -1,6 +1,6 @@
 // MIND FIRST — landing en tres idiomas. El HTML viene en ingles (y es el respaldo para cualquier otro idioma);
-// este archivo lo pasa a espanol o portugues segun el idioma del navegador. Un boton en la barra permite pasar a
-// ingles y volver al idioma detectado (?lang=en / sin parametro).
+// este archivo lo pasa a espanol o portugues segun el idioma del navegador. El selector EN · ES · PT de la barra
+// permite cambiarlo (?lang=).
 // Terminos alineados con los catalogos de la app (Frontend/i18n/es.json y pt.json): etapas, "Mi progreso", etc.
 (() => {
   const TEXTOS = {
@@ -94,8 +94,7 @@
       empresa: "Un producto de SORS Intelligence",
       legal: "© 2026 MIND FIRST. Pensá primero.",
 
-            alt_progreso: "La pantalla Mi progreso (en inglés): una curva de aprendizaje que sube de 38 a 80 puntos en ocho sesiones, con una cuenta de demostración.",
-                  c0_titulo: "Pensás conversando",
+                              c0_titulo: "Pensás conversando",
       c0_entrada: "El agente pregunta en lugar de responder, y al lado del chat ves cómo vas avanzando.",
       c0_aria: "Conversación de ejemplo",
       m_yo: "Vos",
@@ -148,6 +147,26 @@
       cr_noaun: "Todavía no",
       cr1_cita: "“Mi postura es que la rivalidad industrial entre Alemania y Gran Bretaña fue lo que más pesó.”",
       cr2_cita: "“Me apoyo en Hobsbawm, cap. 13: las potencias competían por mercados.”",
+      an_rotulo: "Mi progreso",
+      an_sub: "Cuenta de demostración · 8 sesiones",
+      an_metricas_aria: "Elegí qué ver",
+      m_ip: "Participación",
+      m_ideas: "Ideas propias",
+      m_palabras: "Tus palabras",
+      an_aria: "Curva de aprendizaje en ocho sesiones",
+      an_indice: "Índice de participación",
+      an_ideas_t: "Tus ideas en el borrador",
+      an_tuyo: "Vos",
+      an_ia: "IA",
+      an_etapa: "Etapa más lejana",
+      an_ex_ip: "Índice de participación: cuánto de cada respuesta sale de tu propio pensamiento, de 0 a 100. Las respuestas con ideas propias son las que más suman; un «ok» solo no suma nada.",
+      an_ex_ideas: "Ideas propias: qué parte del borrador final cita lo que escribiste vos. El resto es lo que agregó la IA, y está marcado.",
+      an_ex_palabras: "Tus palabras: cuánto escribiste en cada sesión. Más no siempre es mejor, pero la tendencia muestra cuánto te involucraste.",
+      an_nota: "Ejemplo ilustrativo con datos sintéticos. En la app, cada número sale de tus propias sesiones.",
+      _an_sesion: "Sesión {n}",
+      _an_delta: "{s} respecto de la sesión anterior",
+      _an_primera: "Tu primera sesión",
+      idiomas_aria: "Idioma",
     },
 
     pt: {
@@ -240,8 +259,7 @@
       empresa: "Um produto da SORS Intelligence",
       legal: "© 2026 MIND FIRST. Pense primeiro.",
 
-            alt_progreso: "A tela Meu progresso (em inglês): uma curva de aprendizado que sobe de 38 para 80 pontos em oito sessões, com uma conta de demonstração.",
-                  c0_titulo: "Você pensa conversando",
+                              c0_titulo: "Você pensa conversando",
       c0_entrada: "O agente pergunta em vez de responder, e ao lado do chat você vê como está avançando.",
       c0_aria: "Conversa de exemplo",
       m_yo: "Você",
@@ -294,11 +312,31 @@
       cr_noaun: "Ainda não",
       cr1_cita: "“Minha posição é que a rivalidade industrial entre a Alemanha e a Grã-Bretanha foi o que mais pesou.”",
       cr2_cita: "“Eu me apoio em Hobsbawm, cap. 13: as potências competiam por mercados.”",
+      an_rotulo: "Meu progresso",
+      an_sub: "Conta de demonstração · 8 sessões",
+      an_metricas_aria: "Escolha o que ver",
+      m_ip: "Participação",
+      m_ideas: "Ideias próprias",
+      m_palabras: "Suas palavras",
+      an_aria: "Curva de aprendizagem em oito sessões",
+      an_indice: "Índice de participação",
+      an_ideas_t: "Suas ideias no rascunho",
+      an_tuyo: "Você",
+      an_ia: "IA",
+      an_etapa: "Etapa mais distante",
+      an_ex_ip: "Índice de participação: quanto de cada resposta vem do seu próprio pensamento, de 0 a 100. Respostas com ideias próprias são as que mais contam; um «ok» sozinho não conta nada.",
+      an_ex_ideas: "Ideias próprias: que parte do rascunho final cita o que você escreveu. O resto é o que a IA acrescentou, e está marcado.",
+      an_ex_palabras: "Suas palavras: quanto você escreveu em cada sessão. Mais nem sempre é melhor, mas a tendência mostra o quanto você se envolveu.",
+      an_nota: "Exemplo ilustrativo com dados sintéticos. No app, cada número vem das suas próprias sessões.",
+      _an_sesion: "Sessão {n}",
+      _an_delta: "{s} em relação à sessão anterior",
+      _an_primera: "Sua primeira sessão",
+      idiomas_aria: "Idioma",
     },
   };
 
   // Ingles: textos que solo existen en JS (el resto ya esta en el HTML)
-  const INGLES = { _cuenta: "{n}% of the words are yours" };
+  const INGLES = { _cuenta: "{n}% of the words are yours", _an_sesion: "Session {n}", _an_delta: "{s} vs. the previous session", _an_primera: "Your first session" };
 
   const raiz = document.documentElement;
   const idioma = TEXTOS[raiz.lang] ? raiz.lang : "en";
@@ -325,23 +363,12 @@
       a.href = a.href.replace(/subject=[^&]*/, `subject=${encodeURIComponent(t.cierre_escuelas)}`);
     });
   }
-  // Boton de idioma: en espanol o portugues ofrece "English"; en ingles elegido a mano, ofrece volver al detectado.
-  const boton = document.getElementById("cambiar-idioma");
-  if (boton) {
-    const NOMBRES = { es: "Español", pt: "Português" };
-    const delNavegador = (navigator.languages || [navigator.language || ""])
-      .map((x) => String(x).split("-")[0].toLowerCase())
-      .find((x) => x === "es" || x === "pt" || x === "en");
-    const destino = idioma !== "en" ? "en" : NOMBRES[delNavegador] ? delNavegador : null;
-    if (destino) {
-      const url = new URL(location.href);
-      if (destino === "en") url.searchParams.set("lang", "en"); else url.searchParams.delete("lang");
-      boton.href = url.pathname + url.search + url.hash;
-      boton.textContent = destino === "en" ? "English" : NOMBRES[destino];
-      boton.lang = destino;
-      boton.hreflang = destino;
-      boton.hidden = false;
-    }
-  }
+  // Selector de idioma (EN · ES · PT): el idioma se detecta solo; esto permite cambiarlo y deja ?lang= para compartir.
+  document.querySelectorAll("[data-idioma]").forEach((a) => {
+    const url = new URL(location.href);
+    url.searchParams.set("lang", a.dataset.idioma);
+    a.href = url.pathname + url.search + url.hash;
+    if (a.dataset.idioma === idioma) a.setAttribute("aria-current", "true");
+  });
   raiz.classList.remove("traduciendo");
 })();
