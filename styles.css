@@ -805,3 +805,7 @@ html[data-publico="docentes"] {
 .adapta__nota { display: flex; gap: 10px; align-items: baseline; font-size: 14px; color: var(--tinta-3); }
 .adapta__nota::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ia); transform: translateY(-1px); }
 @media (max-width: 520px) { .adapta__caja { padding: 18px; } .adapta__niveles { width: 100%; } .adapta__niveles button { flex: 1; padding: 0 6px; } }
+
+/* chat de la comparacion: las opciones A, B y C van en lineas separadas */
+.dif__r--mf .msj p { white-space: pre-line; }
+.dif__r--mf .msj--ia { max-width: 92%; }
