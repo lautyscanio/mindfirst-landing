@@ -157,5 +157,42 @@
   if (verAutoria && borrador) verAutoria.addEventListener("change", () => borrador.classList.toggle("sin-marcas", !verAutoria.checked));
   recontar();
 
+  // ---------------------------------------------------------------- contacto: ventana con Gmail, Outlook, app de correo o copiar
+  // (un mailto: solo no hace nada si la computadora no tiene una app de correo configurada)
+  const ventana = document.getElementById("contacto-ventana");
+  if (ventana && typeof ventana.showModal === "function") {
+    const MAIL = "contact@mindfirst.ar";
+    const asunto = encodeURIComponent(L.texto("_asunto"));
+    const cuerpo = encodeURIComponent(L.texto("_cuerpo"));
+    ventana.querySelector('[data-correo="gmail"]').href = `https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su=${asunto}&body=${cuerpo}`;
+    ventana.querySelector('[data-correo="outlook"]').href = `https://outlook.office.com/mail/deeplink/compose?to=${MAIL}&subject=${asunto}&body=${cuerpo}`;
+    ventana.querySelector('[data-correo="app"]').href = `mailto:${MAIL}?subject=${asunto}&body=${cuerpo}`;
+    document.querySelectorAll('a[href^="mailto:"]').forEach((a) => {
+      if (ventana.contains(a)) return;
+      a.addEventListener("click", (e) => { e.preventDefault(); ventana.showModal(); });
+    });
+    ventana.addEventListener("click", (e) => {
+      const r = ventana.getBoundingClientRect();
+      const afuera = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      if (afuera && e.target === ventana) ventana.close();
+    });
+    ventana.querySelectorAll(".contacto__op").forEach((op) => op.addEventListener("click", () => setTimeout(() => ventana.close(), 200)));
+    const copiar = ventana.querySelector(".contacto__copiar");
+    const rotulo = copiar.querySelector("span");
+    let reloj;
+    copiar.addEventListener("click", async () => {
+      const original = rotulo.dataset.original || (rotulo.dataset.original = rotulo.textContent);
+      try { await navigator.clipboard.writeText(MAIL); } catch {
+        const sel = getSelection(); const rango = document.createRange();
+        rango.selectNodeContents(ventana.querySelector(".contacto__mail > span")); sel.removeAllRanges(); sel.addRange(rango);
+        return;
+      }
+      copiar.classList.add("listo");
+      rotulo.textContent = L.texto("_copiado");
+      clearTimeout(reloj);
+      reloj = setTimeout(() => { rotulo.textContent = original; copiar.classList.remove("listo"); }, 1800);
+    });
+  }
+
   raiz.classList.add("listo");
 })();

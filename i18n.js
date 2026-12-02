@@ -261,6 +261,16 @@
       f15: "¿Reemplaza al docente?",
       f15_r: "No. El agente nunca pone nota ni decide. Le da al docente evidencia de cómo trabajó cada alumno, y el que evalúa es el docente.",
       cierre_cuenta: "¿Ya tenés cuenta?",
+      _cuerpo: "Hola, equipo de MIND FIRST:\n\nSoy [nombre], de [escuela]. Nos interesa ver una demo.\n\n¡Gracias!",
+      _copiado: "Copiado",
+      ct_titulo: "Hablemos",
+      ct_texto: "Contanos de tu escuela y coordinamos una demo.",
+      ct_gmail: "Abrir en Gmail",
+      ct_outlook: "Abrir en Outlook",
+      ct_app: "Usar mi app de correo",
+      ct_copiar: "Copiar",
+      ct_copiar_aria: "Copiar la dirección de mail",
+      ct_cerrar: "Cerrar",
     },
     pt: {
       _titulo: "MIND FIRST · Pare de depender da IA. Sem deixar de usá-la.",
@@ -519,11 +529,21 @@
       f15: "Substitui o professor?",
       f15_r: "Não. O agente nunca dá nota nem decide. Ele dá ao professor evidências de como cada aluno trabalhou, e quem avalia é o professor.",
       cierre_cuenta: "Já tem conta?",
+      _cuerpo: "Olá, equipe do MIND FIRST,\n\nSou [nome], da [escola]. Queremos ver uma demonstração.\n\nObrigado!",
+      _copiado: "Copiado",
+      ct_titulo: "Vamos conversar",
+      ct_texto: "Conte sobre a sua escola e combinamos uma demonstração.",
+      ct_gmail: "Abrir no Gmail",
+      ct_outlook: "Abrir no Outlook",
+      ct_app: "Usar meu app de e-mail",
+      ct_copiar: "Copiar",
+      ct_copiar_aria: "Copiar o endereço de e-mail",
+      ct_cerrar: "Fechar",
     },
   };
 
   // Ingles: textos que solo existen en JS (el resto ya esta en el HTML)
-  const INGLES = {"_asunto": "MIND FIRST demo for my school", "_cl_hoy": "today", "_cl_ayer": "yesterday", "_cl_dias": "{n} days ago", "_cl_nunca": "hasn't opened it yet", "_cuenta": "{n}% of the words are yours", "_an_sesion": "Session {n}", "_an_delta": "{s} vs. the previous session", "_an_primera": "Your first session"};
+  const INGLES = {"_asunto": "MIND FIRST demo for my school", "_cl_hoy": "today", "_cl_ayer": "yesterday", "_cl_dias": "{n} days ago", "_cl_nunca": "hasn't opened it yet", "_cuerpo": "Hi MIND FIRST team,\n\nI'm [name], from [school]. We'd like to see a demo.\n\nThanks!", "_copiado": "Copied", "_cuenta": "{n}% of the words are yours", "_an_sesion": "Session {n}", "_an_delta": "{s} vs. the previous session", "_an_primera": "Your first session"};
 
   const raiz = document.documentElement;
   const idioma = TEXTOS[raiz.lang] ? raiz.lang : "en";

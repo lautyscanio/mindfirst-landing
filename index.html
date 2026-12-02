@@ -628,6 +628,21 @@
     </div>
   </footer>
 
+  <dialog class="contacto" id="contacto-ventana" aria-labelledby="contacto-titulo">
+    <form method="dialog" class="contacto__cerrar-form"><button class="contacto__cerrar" aria-label="Close" data-i18n-aria="ct_cerrar"></button></form>
+    <h2 id="contacto-titulo" class="contacto__titulo" data-i18n="ct_titulo">Let&#x27;s talk</h2>
+    <p class="contacto__texto" data-i18n="ct_texto">Tell us about your school and we&#x27;ll set up a demo with you.</p>
+    <div class="contacto__mail">
+      <span>contact@mindfirst.ar</span>
+      <button type="button" class="contacto__copiar" aria-label="Copy the email address" data-i18n-aria="ct_copiar_aria"><span data-i18n="ct_copiar">Copy</span></button>
+    </div>
+    <div class="contacto__opciones">
+      <a class="contacto__op" data-correo="gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=contact@mindfirst.ar" target="_blank" rel="noopener"><i class="contacto__icono contacto__icono--gmail" aria-hidden="true"></i><span data-i18n="ct_gmail">Open in Gmail</span></a>
+      <a class="contacto__op" data-correo="outlook" href="https://outlook.office.com/mail/deeplink/compose?to=contact@mindfirst.ar" target="_blank" rel="noopener"><i class="contacto__icono contacto__icono--outlook" aria-hidden="true"></i><span data-i18n="ct_outlook">Open in Outlook</span></a>
+      <a class="contacto__op" data-correo="app" href="mailto:contact@mindfirst.ar"><i class="contacto__icono contacto__icono--app" aria-hidden="true"></i><span data-i18n="ct_app">Use my email app</span></a>
+    </div>
+  </dialog>
+
   <script src="i18n.js"></script>
   <script src="main.js" defer></script>
   <script src="analitica.js" defer></script>
