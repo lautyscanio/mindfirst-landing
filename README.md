@@ -63,6 +63,13 @@ Para sacarlas se corrigieron, solo en la copia de prueba, tres textos en inglés
 "Your own ideas" (debería ser "Own ideas") y el ajuste dice "Answers with your own ideas" (debería ser "Answers with
 their own ideas"). Si cambia la interfaz de la app, conviene volver a sacarlas.
 
+## Probar la demo
+
+La sección `#probar` publica las credenciales de la escuela de demostración de la app (`escuela-demo`, sembrada con
+`python -m app.tools.sembrar_demo --escuela`). Es compartida por todos los que la prueban: la app no deja cambiar sus
+contraseñas ni roles, ni desactivar o borrar cuentas, ni invitar docentes o tocar el plan (`Backend/app/escuelas/demo.py`).
+Si se vuelve a sembrar con otra contraseña, hay que cambiarla también acá (`index.html`).
+
 ## Las partes interactivas
 
 - **El borrador cita tus palabras** (pestaña Estudiantes): lo que se escribe aparece citado en azul en el borrador de

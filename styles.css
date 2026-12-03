@@ -90,7 +90,7 @@ html { scrollbar-color: var(--papel-3) var(--bg-hondo); }
 .barra__in { max-width: 1240px; margin: 0 auto; padding: 14px var(--margen); display: flex; align-items: center; gap: 24px; }
 .marca img { width: 118px; }
 .barra__links { display: flex; gap: 26px; margin-left: auto; }
-.barra__links a, .barra__entrar, .boton { white-space: nowrap; }
+.barra__links a, .boton { white-space: nowrap; }
 .idiomas { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; outline: 1px solid var(--linea); outline-offset: -1px; }
 .idiomas a {
   display: inline-grid; place-items: center; min-width: 40px; min-height: 38px; border-radius: 999px;
@@ -433,10 +433,13 @@ html[data-publico="docentes"] {
 .seccion__accion { margin-top: 44px; }
 
 /* barra */
-.barra__entrar { text-decoration: none; color: var(--tinta-2); font-size: 15px; font-weight: 500; transition: color 160ms ease; }
-@media (hover: hover) and (pointer: fine) { .barra__entrar:hover { color: var(--tinta); } }
-@media (max-width: 980px) { .barra__entrar { display: none; } }
-@media (max-width: 520px) { .barra .boton--chico { display: none; } .idiomas { margin-right: 0; } }
+/* "Ir a la aplicación": claro sobre la barra oscura para que se vea; en celular queda él y se esconde "Pedí una demo" */
+.barra__app::after { content: "\2192"; margin-left: 8px; font-weight: 500; transition: transform 160ms var(--ease-salida); }
+@media (hover: hover) and (pointer: fine) { .barra__app:hover::after { transform: translateX(3px); } }
+@media (max-width: 520px) { .barra .boton--chico:not(.barra__app) { display: none; } .idiomas { margin-right: 0; } .barra__app { padding: 0 16px; } }
+/* en celular no entran logo, idiomas y botón: el idioma sigue saliendo del navegador (y ?lang= sigue andando) */
+.marca { flex: none; }
+@media (max-width: 480px) { .idiomas { display: none; } .barra__app { margin-left: auto; } }
 
 /* ---------------------------------------------------------------- portada */
 .piloto {
@@ -813,3 +816,26 @@ html[data-publico="docentes"] {
 /* la respuesta que no se ve no ocupa lugar: la ventana mide lo que mide la respuesta activa */
 .dif__respuestas { position: relative; }
 .dif__r.fuera { position: absolute; inset: 0 0 auto 0; }
+
+/* ---------------------------------------------------------------- probar la demo: credenciales de la escuela de demostración */
+.prueba__tarjeta { max-width: 980px; margin: 52px auto 0; padding: clamp(22px, 3vw, 34px); border-radius: 24px; background: var(--papel); outline: 1px solid var(--linea); outline-offset: -1px; text-align: left; display: grid; gap: 22px; }
+.prueba code { font: 600 15.5px/1.2 ui-monospace, "JetBrains Mono", monospace; color: var(--tinta); letter-spacing: 0; }
+.prueba__comunes { margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.prueba__comunes > div { padding: 14px 16px; border-radius: var(--radio); background: var(--papel-2); }
+.prueba__comunes dt { color: var(--tinta-3); font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.prueba__comunes dd, .prueba__usuario { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.prueba__roles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.prueba__rol { display: grid; gap: 8px; align-content: start; padding: 16px; border-radius: var(--radio); background: var(--papel-2); border-top: 3px solid var(--vos); }
+.prueba__rol--docente { border-top-color: var(--ia); }
+.prueba__rol--admin { border-top-color: #6cc3a0; }
+.prueba__quien { font: 600 17px/1.2 var(--f-titulo); color: var(--tinta); }
+.prueba__ve { color: var(--tinta-2); font-size: 14.5px; line-height: 1.45; }
+.prueba__copiar { flex: none; min-height: 34px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--papel-3); color: var(--tinta-2); font: 600 13px/1 var(--f-texto); cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+.prueba__copiar.listo { background: var(--vos-suave); color: var(--vos-texto); }
+@media (hover: hover) and (pointer: fine) { .prueba__copiar:hover { color: var(--tinta); } }
+.prueba__pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
+.prueba__pasos { margin: 0; max-width: 52ch; color: var(--tinta-2); font-size: 15.5px; }
+.prueba__boton::after { content: "\2192"; margin-left: 10px; }
+.prueba__nota { margin: 0; padding-top: 16px; border-top: 1px solid var(--linea); color: var(--tinta-3); font-size: 13.5px; line-height: 1.5; }
+@media (max-width: 860px) { .prueba__roles { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .prueba__comunes { grid-template-columns: 1fr; } .prueba__boton { width: 100%; } }

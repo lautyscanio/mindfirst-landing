@@ -31,13 +31,14 @@
         <a href="#como" data-i18n="nav_como">How it works</a>
         <a href="#docentes" data-i18n="nav_docentes">For teachers</a>
         <a href="#escuelas" data-i18n="nav_escuelas">For schools</a>
+        <a href="#probar" data-i18n="nav_demo">Try the demo</a>
       </nav>
       <nav class="idiomas" aria-label="Language" data-i18n-aria="idiomas_aria">
         <a href="?lang=en" lang="en" hreflang="en" data-idioma="en">EN</a>
         <a href="?lang=es" lang="es" hreflang="es" data-idioma="es">ES</a>
         <a href="?lang=pt" lang="pt" hreflang="pt" data-idioma="pt">PT</a>
       </nav>
-      <a class="barra__entrar" href="https://mindfirst.policloudservices.ipm.edu.ar/" data-i18n="entrar">Sign in</a>
+      <a class="boton boton--chico boton--claro barra__app" href="https://mindfirst.policloudservices.ipm.edu.ar/" data-i18n="entrar">Go to the app</a>
       <a class="boton boton--chico" href="mailto:contact@mindfirst.ar?subject=MIND%20FIRST%20demo%20for%20my%20school" data-i18n="demo_cta">Request a demo</a>
     </div>
   </header>
@@ -80,6 +81,29 @@
     </section>
 
     <!-- ============================================================ EL PROBLEMA -->
+    <section class="seccion prueba" id="probar" aria-labelledby="probar-titulo">
+      <p class="ceja" data-reveal data-i18n="pd_ceja">Try it now</p>
+      <h2 id="probar-titulo" class="seccion__titulo" data-reveal data-i18n="pd_titulo">Walk into the demo school.</h2>
+      <p class="bloque__entrada" data-reveal data-i18n="pd_entrada">A made-up school with classes, assignments and students. Sign in as a student, a teacher or the school admin and see everything from the inside.</p>
+
+      <div class="prueba__tarjeta" data-reveal>
+        <dl class="prueba__comunes">
+          <div><dt data-i18n="pd_codigo">Institution code</dt><dd><code>escuela-demo</code><button type="button" class="prueba__copiar" data-copiar="escuela-demo" aria-label="Copy" data-i18n-aria="pd_c_codigo"><span data-i18n="pd_copiar">Copy</span></button></dd></div>
+          <div><dt data-i18n="pd_clave">Password</dt><dd><code>demo-escuela-2026</code><button type="button" class="prueba__copiar" data-copiar="demo-escuela-2026" aria-label="Copy" data-i18n-aria="pd_c_clave"><span data-i18n="pd_copiar">Copy</span></button></dd></div>
+        </dl>
+        <ul class="prueba__roles">
+          <li class="prueba__rol prueba__rol--alumno"><span class="prueba__quien" data-i18n="pd_alumno">Student</span><span class="prueba__usuario"><code>bea.castro</code><button type="button" class="prueba__copiar" data-copiar="bea.castro" aria-label="Copy" data-i18n-aria="pd_c_usuario"><span data-i18n="pd_copiar">Copy</span></button></span><span class="prueba__ve" data-i18n="pd_alumno_ve">Assignments, the chat with the agent and the draft.</span></li>
+          <li class="prueba__rol prueba__rol--docente"><span class="prueba__quien" data-i18n="pd_docente">Teacher</span><span class="prueba__usuario"><code>ana.ruiz</code><button type="button" class="prueba__copiar" data-copiar="ana.ruiz" aria-label="Copy" data-i18n-aria="pd_c_usuario"><span data-i18n="pd_copiar">Copy</span></button></span><span class="prueba__ve" data-i18n="pd_docente_ve">The board for each assignment, follow-up and grading.</span></li>
+          <li class="prueba__rol prueba__rol--admin"><span class="prueba__quien" data-i18n="pd_admin">School admin</span><span class="prueba__usuario"><code>marta.gomez</code><button type="button" class="prueba__copiar" data-copiar="marta.gomez" aria-label="Copy" data-i18n-aria="pd_c_usuario"><span data-i18n="pd_copiar">Copy</span></button></span><span class="prueba__ve" data-i18n="pd_admin_ve">Classes, students by grade, teachers and the school&#x27;s plan.</span></li>
+        </ul>
+        <div class="prueba__pie">
+          <p class="prueba__pasos" data-i18n="pd_pasos">In the app, enter the institution code, the username of the role you want and the password.</p>
+          <a class="boton boton--claro prueba__boton" href="https://mindfirst.policloudservices.ipm.edu.ar/" data-i18n="entrar">Go to the app</a>
+        </div>
+        <p class="prueba__nota" data-i18n="pd_nota">Everyone who tries it shares it, so don&#x27;t write personal information. Names and data are made up, and passwords and roles can&#x27;t be changed.</p>
+      </div>
+    </section>
+
     <section class="seccion seccion--honda" id="problema" aria-labelledby="problema-titulo">
       <p class="ceja" data-reveal data-i18n="pr_ceja">The problem</p>
       <h2 id="problema-titulo" class="seccion__titulo" data-reveal data-i18n="pr_titulo">AI does the homework. Nobody thinks it through.</h2>
@@ -638,7 +662,7 @@ Which one intrigues you most, and why?</p></div>
         <a class="boton boton--oscuro" href="mailto:contact@mindfirst.ar?subject=MIND%20FIRST%20demo%20for%20my%20school" data-i18n="demo_cta">Request a demo</a>
         <a class="enlace enlace--oscuro" href="mailto:contact@mindfirst.ar">contact@mindfirst.ar</a>
       </div>
-      <p class="cierre__cuenta" data-reveal><span data-i18n="cierre_cuenta">Already have an account?</span> <a href="https://mindfirst.policloudservices.ipm.edu.ar/" data-i18n="entrar">Sign in</a></p>
+      <p class="cierre__cuenta" data-reveal><span data-i18n="cierre_cuenta">Already have an account?</span> <a href="https://mindfirst.policloudservices.ipm.edu.ar/" data-i18n="entrar">Go to the app</a></p>
     </section>
   </main>
 
@@ -650,7 +674,7 @@ Which one intrigues you most, and why?</p></div>
         <a href="#docentes" data-i18n="nav_docentes">For teachers</a>
         <a href="#escuelas" data-i18n="nav_escuelas">For schools</a>
         <a href="#preguntas" data-i18n="nav_faq">FAQ</a>
-        <a href="https://mindfirst.policloudservices.ipm.edu.ar/" data-i18n="entrar">Sign in</a>
+        <a href="https://mindfirst.policloudservices.ipm.edu.ar/" data-i18n="entrar">Go to the app</a>
       </nav>
       <a class="pie__mail" href="mailto:contact@mindfirst.ar">contact@mindfirst.ar</a>
       <p class="pie__empresa" data-i18n="empresa">A product of SORS Intelligence</p>

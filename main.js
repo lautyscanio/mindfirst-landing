@@ -220,5 +220,23 @@
     });
   }
 
+  // ---------------------------------------------------------------- probar la demo: copiar código, contraseña y usuarios
+  document.querySelectorAll("[data-copiar]").forEach((boton) => {
+    const rotulo = boton.querySelector("span") || boton;
+    let reloj;
+    boton.addEventListener("click", async () => {
+      const original = rotulo.dataset.original || (rotulo.dataset.original = rotulo.textContent);
+      try { await navigator.clipboard.writeText(boton.dataset.copiar); } catch {
+        const codigo = boton.parentElement.querySelector("code");
+        if (codigo) { const sel = getSelection(); const rango = document.createRange(); rango.selectNodeContents(codigo); sel.removeAllRanges(); sel.addRange(rango); }
+        return;
+      }
+      boton.classList.add("listo");
+      rotulo.textContent = L.texto("_copiado");
+      clearTimeout(reloj);
+      reloj = setTimeout(() => { rotulo.textContent = original; boton.classList.remove("listo"); }, 1600);
+    });
+  });
+
   raiz.classList.add("listo");
 })();
