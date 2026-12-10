@@ -44,7 +44,8 @@ const IDIOMAS = {
   },
 };
 
-const leer = (f) => readFileSync(join(RAIZ, f), "utf8");
+const sinCR = (s) => s.replace(/\r\n/g, "\n");          // en Windows git puede dejar CRLF: se compara sin eso
+const leer = (f) => sinCR(readFileSync(join(RAIZ, f), "utf8"));
 const texto = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const atributo = (s) => texto(s).replace(/"/g, "&quot;");
 const decodificar = (s) => s.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
@@ -200,7 +201,7 @@ const sinFecha = (s) => s.replace(/<lastmod>[^<]*<\/lastmod>/g, "");
 let desactualizados = 0;
 for (const [ruta, contenido] of Object.entries(archivos)) {
   const destino = join(RAIZ, ruta);
-  const actual = existsSync(destino) ? readFileSync(destino, "utf8") : null;
+  const actual = existsSync(destino) ? sinCR(readFileSync(destino, "utf8")) : null;
   const igual = actual !== null && (ruta === "sitemap.xml" ? sinFecha(actual) === sinFecha(contenido) : actual === contenido);
   if (igual) continue;
   if (VERIFICAR) {
