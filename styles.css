@@ -839,3 +839,27 @@ html[data-publico="docentes"] {
 .prueba__nota { margin: 0; padding-top: 16px; border-top: 1px solid var(--linea); color: var(--tinta-3); font-size: 13.5px; line-height: 1.5; }
 @media (max-width: 860px) { .prueba__roles { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .prueba__comunes { grid-template-columns: 1fr; } .prueba__boton { width: 100%; } }
+
+/* Aviso de idioma: si el navegador prefiere otro de los tres idiomas, se ofrece su pagina (nunca se redirige solo). */
+.aviso-idioma {
+  position: fixed; left: 50%; bottom: 20px; z-index: 60; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 14px; max-width: calc(100% - 32px);
+  padding: 10px 10px 10px 18px; border: 1px solid var(--linea); border-radius: var(--radio);
+  background: var(--papel-2); color: var(--tinta-2); font: 500 14px/1.4 var(--f-texto);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35); animation: avisoEntra 400ms var(--ease-salida) both;
+}
+.aviso-idioma p { margin: 0; }
+.aviso-idioma__ir {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: var(--radio-chico);
+  background: var(--marca); color: var(--tinta); font-weight: 600; text-decoration: none; white-space: nowrap;
+}
+.aviso-idioma__ir:hover { background: var(--marca-hover); }
+.aviso-idioma__cerrar {
+  width: 36px; height: 36px; border: 0; border-radius: var(--radio-chico); background: transparent; color: var(--tinta-3);
+  font-size: 20px; line-height: 1; cursor: pointer;
+}
+.aviso-idioma__cerrar::before { content: "×"; }
+.aviso-idioma__cerrar:hover { background: var(--papel-3); color: var(--tinta); }
+@media (max-width: 520px) { .aviso-idioma { left: 16px; right: 16px; transform: none; flex-wrap: wrap; } }
+@media (prefers-reduced-motion: reduce) { .aviso-idioma { animation: none; } }
+@keyframes avisoEntra { from { opacity: 0; } to { opacity: 1; } }

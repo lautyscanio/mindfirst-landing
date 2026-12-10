@@ -6,26 +6,48 @@ sin build ni dependencias. La aplicación vive en otro repositorio (`Instituto-P
 ## Estructura
 
 ```
-index.html      la página, en inglés (idioma por defecto y de respaldo)
-i18n.js         traducciones al español y al portugués, según el idioma del navegador
-styles.css      estilos (tokens de color y tipografía tomados de la app: Frontend/app.css)
-main.js         pestañas Estudiantes | Docentes, entradas al hacer scroll y las dos partes interactivas
-_redirects      /ai -> subdominio de la app (Cloudflare)
-_headers        cabeceras de seguridad y caché (Cloudflare)
-assets/         logos, fuentes (OFL) y capturas reales de la app en inglés
-PRODUCT.md      verdad de producto para quien siga diseñando la página
+index.html        la página en inglés: es la fuente (en / y también x-default)
+es/index.html     español rioplatense  ┐ generadas por herramientas/generar.mjs a partir de index.html + i18n.js:
+pt/index.html     portugués de Brasil  ┘ NO se editan a mano
+i18n.js           diccionarios es/pt (los usa el generador) y, en el navegador, textos del JS y aviso de idioma
+styles.css        estilos (tokens de color y tipografía tomados de la app: Frontend/app.css)
+main.js           pestañas Estudiantes | Docentes, entradas al hacer scroll y las dos partes interactivas
+analitica.js      panel "Mi progreso" de ejemplo
+robots.txt        buscadores y todos los bots de IA permitidos, y el sitemap
+sitemap.xml       las tres URLs con sus hreflang (generado)
+llms.txt          resumen del producto en Markdown para IAs (ChatGPT, Claude, Perplexity)
+<clave>.txt       clave de IndexNow (Bing, Yandex y otros): no borrar
+herramientas/     generar.mjs (páginas por idioma y SEO) e imagen_og.py (imágenes para compartir y favicon.ico)
+_redirects        /ai -> subdominio de la app (Cloudflare)
+_headers          cabeceras de seguridad y caché (Cloudflare); el hash del CSP lo actualiza el generador
+assets/           logos, fuentes (OFL), imágenes para compartir (og*.png) y capturas reales de la app en inglés
+PRODUCT.md        verdad de producto para quien siga diseñando la página
 ```
 
-## Idiomas
+## Idiomas y SEO
 
-El HTML está en **inglés**. `i18n.js` pasa la página a **español rioplatense** (voseo) o **portugués de
-Brasil** si el navegador lo pide; cualquier otro idioma ve inglés. No hay selector: se cambia desde el navegador.
-Para probar o compartir un idioma concreto: `/?lang=en`, `/?lang=es`, `/?lang=pt`.
+Cada idioma tiene su URL: **/** inglés, **/es/** español y **/pt/** portugués. Google rastrea sin idioma y las IAs no
+ejecutan JavaScript: si la traducción se hiciera en el navegador, para ellos la página existiría solo en inglés. Por eso
+las páginas /es/ y /pt/ se generan con el texto ya escrito:
 
-- Los términos son los de la app (`Frontend/i18n/*.json`, rama `dev`): etapas, "My progress", "What my teacher sees"…
-- Un texto nuevo lleva `data-i18n="clave"` en el HTML (o `data-i18n-alt`, `data-i18n-aria`, `data-i18n-valor`) y su
-  traducción en los diccionarios `es` y `pt` de `i18n.js`.
-- Si se cambia el script en línea del `<head>`, hay que recalcular su hash en el CSP de `_headers`.
+```bash
+node herramientas/generar.mjs              # después de tocar index.html o i18n.js
+node herramientas/generar.mjs --verificar  # lo corre GitHub Actions en cada push
+python herramientas/imagen_og.py           # solo si cambian el lema o la captura de las imágenes para compartir
+```
+
+- Un texto nuevo lleva `data-i18n="clave"` en el HTML (o `data-i18n-alt`, `data-i18n-aria`, `data-i18n-valor`, o
+  `data-i18n-plantilla` + `data-i18n-n` para "Sesión 8") y su traducción en los diccionarios `es` y `pt` de `i18n.js`.
+  Si falta una traducción, el generador falla y dice cuál.
+- El generador escribe en cada página título, descripción, canonical, hreflang, Open Graph/Twitter y los datos
+  estructurados (JSON-LD: Organization, WebSite, WebPage, SoftwareApplication y FAQPage, armada con las preguntas
+  visibles de la sección "Questions"). Los títulos y descripciones están al principio de `herramientas/generar.mjs`.
+- No se redirige según el idioma del navegador (le escondería páginas a Google): si el navegador prefiere otro de los
+  tres idiomas, aparece un aviso para cambiar. Los enlaces viejos con `?lang=es` llevan a /es/.
+- Los términos son los de la app (`Frontend/i18n/*.json`): etapas, "Mi progreso", "Qué ve mi docente"…
+- Indexación: Google Search Console y Bing Webmaster Tools (propiedad de dominio verificada por DNS en Cloudflare), con
+  el sitemap enviado. ChatGPT busca con el índice de Bing y su bot OAI-SearchBot; Perplexity y Claude, con sus bots:
+  todos permitidos en `robots.txt`. Tras cambios grandes se puede avisar a Bing por IndexNow con la clave de la raíz.
 
 ## Antes de publicar: reemplazar
 
@@ -37,7 +59,7 @@ Para probar o compartir un idioma concreto: `/?lang=en`, `/?lang=es`, `/?lang=pt
 ## Probar en local
 
 ```bash
-python -m http.server 8090      # y abrir http://localhost:8090  (o /?lang=pt#docentes)
+python -m http.server 8090      # y abrir http://localhost:8090  (o /pt/#docentes)
 ```
 
 Las rutas son absolutas (`/styles.css`), así que hay que servir la carpeta, no abrir el archivo suelto. `/ai` solo

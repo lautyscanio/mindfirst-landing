@@ -1,12 +1,10 @@
-// MIND FIRST — landing en tres idiomas. El HTML viene en ingles (y es el respaldo para cualquier otro idioma);
-// este archivo lo pasa a espanol o portugues segun el idioma del navegador. El selector EN · ES · PT de la barra
-// permite cambiarlo (?lang=).
+// MIND FIRST — landing en tres idiomas. index.html esta en ingles; herramientas/generar.mjs usa estos diccionarios para
+// escribir las paginas estaticas /es/ y /pt/ (asi Google y las IAs leen cada idioma sin ejecutar JavaScript).
+// En el navegador este archivo solo aporta los textos que arma el JavaScript y el aviso de idioma.
 // Terminos alineados con los catalogos de la app (Frontend/i18n/es.json y pt.json): etapas, "Mi progreso", etc.
 (() => {
   const TEXTOS = {
     es: {
-      _titulo: "MIND FIRST · Dejá de depender de la IA. Sin dejar de usarla.",
-      _descripcion: "MIND FIRST es el agente de IA para escuelas que pregunta antes de responder: el alumno pone las ideas, el borrador marca qué es suyo y el docente ve el proceso. Para secundaria y los últimos años de primaria.",
       saltar: "Saltar al contenido",
       nav: "Principal",
       nav_pie: "Pie de página",
@@ -70,6 +68,10 @@
       r6_t: "El progreso se mide solo contra tus propias sesiones.",
       r8_t: "Los docentes solo ven el chat de las tareas de su clase, y cada acceso queda registrado.",
       f_titulo: "Preguntas",
+      f_que: "¿Qué es MIND FIRST?",
+      f_que_r: "MIND FIRST es un agente de estudio con IA para escuelas que hace que el alumno piense antes de que la IA lo ayude. Guía cada consigna en siete etapas, pregunta en lugar de responder y escribe un borrador solo después de que el alumno aportó, marcando qué ideas son suyas y cuáles agregó la IA. El docente ve cómo trabajó cada alumno.",
+      f_dif: "¿En qué se diferencia de ChatGPT u otro chatbot?",
+      f_dif_r: "Un chatbot general responde lo que le piden, aunque eso sea hacer la tarea. MIND FIRST nunca resuelve la consigna por el alumno: sus reglas están siempre activas, arma el borrador con las respuestas del propio alumno y le muestra al docente la evidencia de cada criterio con sus propias palabras.",
       f3: "¿Para quién es?",
       f3_r: "Secundaria y los últimos años de primaria: alumnos que ya usan IA y escuelas que quieren que la sigan usando sin delegar el pensamiento.",
       f5: "¿Puedo subir el material de la consigna?",
@@ -106,9 +108,10 @@
       ve1: "Estado, etapa y participación en cada tarea",
       ve2: "El chat de las tareas de tu clase, con un resumen hecho con IA",
       ve3: "Si aparece cada criterio, con la cita del propio alumno",
+      ve4: "El borrador final de cada tarea de clase, para corregirlo",
       nove_t: "Lo que nunca ve",
       nv1: "Las conversaciones libres, que no son de una tarea",
-      nv2: "El borrador del alumno",
+      nv2: "Los borradores de las conversaciones libres",
       nv3: "Los archivos que adjunta",
       r8: "Mostrar tus conversaciones libres a un docente",
       m4: "Tu problema y tu objetivo están claros. Ahora buscá información sobre el sistema de alianzas y el atentado de Sarajevo, y contame qué te pareció lo más importante.",
@@ -269,7 +272,7 @@
       es3_t: "Los docentes dan la primera tarea",
       es3: "Los alumnos entran desde cualquier navegador, en el celular o la compu. No hay nada que instalar.",
       priv_titulo: "Los alumnos saben exactamente qué ve el docente.",
-      priv_entrada: "El docente lee los chats de las tareas de su clase. Las conversaciones libres quedan privadas, cada chat que abre un docente queda registrado y el alumno ve en su pantalla qué se comparte.",
+      priv_entrada: "El docente lee los chats y los borradores finales de las tareas de su clase. Las conversaciones libres quedan privadas, cada chat que abre un docente queda registrado y el alumno ve en su pantalla qué se comparte.",
       es_ch1: "Sin alertas de uso de IA ni puntajes de sospecha",
       es_ch2: "Celular o compu, sin instalar nada",
       es_ch3: "Solo un email o el usuario de la escuela",
@@ -311,8 +314,6 @@
       dm5: "Ahí tenés una postura, y es tuya. Para que sea sólida, buscá qué pasó en la «crisis de julio» de 1914: hay historiadores que dicen que ese mes la guerra todavía se podía evitar. Traeme un dato que apoye tu postura, o uno que la ponga en duda, y lo sumamos al informe.",
     },
     pt: {
-      _titulo: "MIND FIRST · Pare de depender da IA. Sem deixar de usá-la.",
-      _descripcion: "O MIND FIRST é o agente de IA para escolas que pergunta antes de responder: o aluno traz as ideias, o rascunho marca o que é dele e o professor vê o processo. Para o ensino médio e os anos finais do fundamental.",
       saltar: "Pular para o conteúdo",
       nav: "Principal",
       nav_pie: "Rodapé",
@@ -376,6 +377,10 @@
       r6_t: "O progresso é medido só em relação às suas próprias sessões.",
       r8_t: "Os professores só veem o chat das tarefas da turma deles, e cada acesso fica registrado.",
       f_titulo: "Perguntas",
+      f_que: "O que é o MIND FIRST?",
+      f_que_r: "O MIND FIRST é um agente de estudo com IA para escolas que faz o aluno pensar antes que a IA o ajude. Ele guia cada tarefa em sete etapas, pergunta em vez de responder e só escreve um rascunho depois que o aluno contribuiu, marcando quais ideias são dele e quais a IA acrescentou. O professor vê como cada aluno trabalhou.",
+      f_dif: "Qual a diferença para o ChatGPT ou outro chatbot?",
+      f_dif_r: "Um chatbot comum responde o que pedem, mesmo que isso seja fazer a lição. O MIND FIRST nunca resolve a tarefa pelo aluno: suas regras estão sempre ativas, ele monta o rascunho com as respostas do próprio aluno e mostra ao professor a evidência de cada critério com as palavras do aluno.",
       f3: "Para quem é?",
       f3_r: "Ensino médio e anos finais do fundamental: alunos que já usam IA e escolas que querem que eles continuem usando sem terceirizar o pensamento.",
       f5: "Posso enviar o material do enunciado?",
@@ -412,9 +417,10 @@
       ve1: "Status, etapa e participação em cada tarefa",
       ve2: "O chat das tarefas da sua turma, com um resumo feito com IA",
       ve3: "Se cada critério aparece, com a citação do próprio estudante",
+      ve4: "O rascunho final de cada tarefa da turma, para corrigi-lo",
       nove_t: "O que ele nunca vê",
       nv1: "As conversas livres, que não são de uma tarefa",
-      nv2: "O rascunho do estudante",
+      nv2: "Os rascunhos das conversas livres",
       nv3: "Os arquivos que ele anexa",
       r8: "Mostrar suas conversas livres a um professor",
       m4: "Seu problema e seu objetivo estão claros. Agora pesquise sobre o sistema de alianças e o atentado de Sarajevo e me conte o que você achou mais importante.",
@@ -575,7 +581,7 @@
       es3_t: "Os professores passam a primeira tarefa",
       es3: "Os alunos entram por qualquer navegador, no celular ou no computador. Não há nada para instalar.",
       priv_titulo: "Os alunos sabem exatamente o que o professor vê.",
-      priv_entrada: "O professor lê os chats das tarefas da sua turma. As conversas livres continuam privadas, cada chat aberto por um professor fica registrado e o aluno vê na própria tela o que é compartilhado.",
+      priv_entrada: "O professor lê os chats e os rascunhos finais das tarefas da sua turma. As conversas livres continuam privadas, cada chat aberto por um professor fica registrado e o aluno vê na própria tela o que é compartilhado.",
       es_ch1: "Sem alertas de uso de IA nem pontuações de suspeita",
       es_ch2: "Celular ou computador, sem instalar nada",
       es_ch3: "Só um e-mail ou o usuário da escola",
@@ -635,9 +641,6 @@
   };
 
   if (idioma !== "en") {
-    document.title = t._titulo;
-    const desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute("content", t._descripcion);
     document.querySelectorAll("[data-i18n]").forEach((el) => { const v = t[el.dataset.i18n]; if (v) el.textContent = v; });
     document.querySelectorAll("[data-i18n-alt]").forEach((el) => { const v = t[el.dataset.i18nAlt]; if (v) el.setAttribute("alt", v); });
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => { const v = t[el.dataset.i18nAria]; if (v) el.setAttribute("aria-label", v); });
@@ -646,12 +649,48 @@
       a.href = a.href.replace(/subject=[^&]*/, `subject=${encodeURIComponent(t._asunto)}`);
     });
   }
-  // Selector de idioma (EN · ES · PT): el idioma se detecta solo; esto permite cambiarlo y deja ?lang= para compartir.
+  // Cada idioma tiene su URL (/, /es/, /pt/). No se redirige solo por el idioma del navegador: eso le esconde paginas a
+  // Google, que rastrea sin idioma. Si el navegador prefiere otro de los tres, se ofrece con un aviso que se puede cerrar.
+  const RUTAS = { en: "/", es: "/es/", pt: "/pt/" };
+  const SUGERENCIA = {
+    en: ["Prefer to read it in English?", "See in English"],
+    es: ["¿Preferís verla en español?", "Ver en español"],
+    pt: ["Prefere ver em português?", "Ver em português"],
+  };
   document.querySelectorAll("[data-idioma]").forEach((a) => {
-    const url = new URL(location.href);
-    url.searchParams.set("lang", a.dataset.idioma);
-    a.href = url.pathname + url.search + url.hash;
+    a.href = RUTAS[a.dataset.idioma] + location.hash;
     if (a.dataset.idioma === idioma) a.setAttribute("aria-current", "true");
   });
+  let preferido = null;
+  for (const x of navigator.languages || [navigator.language || ""]) {
+    const l = String(x).split("-")[0].toLowerCase();
+    if (RUTAS[l]) { preferido = l; break; }
+  }
+  let cerrado = false;
+  try { cerrado = localStorage.getItem("mf_idioma_aviso") === "cerrado"; } catch (_) { /* sin almacenamiento */ }
+  if (preferido && preferido !== idioma && !cerrado) {
+    const [pregunta, ir] = SUGERENCIA[preferido];
+    const aviso = document.createElement("aside");
+    aviso.className = "aviso-idioma";
+    aviso.lang = preferido;
+    aviso.setAttribute("aria-label", pregunta);
+    const p = document.createElement("p");
+    p.textContent = pregunta;
+    const enlace = document.createElement("a");
+    enlace.className = "aviso-idioma__ir";
+    enlace.href = RUTAS[preferido] + location.hash;
+    enlace.hreflang = preferido;
+    enlace.textContent = ir;
+    const cerrar = document.createElement("button");
+    cerrar.type = "button";
+    cerrar.className = "aviso-idioma__cerrar";
+    cerrar.setAttribute("aria-label", { en: "Close", es: "Cerrar", pt: "Fechar" }[preferido]);
+    cerrar.addEventListener("click", () => {
+      aviso.remove();
+      try { localStorage.setItem("mf_idioma_aviso", "cerrado"); } catch (_) { /* sin almacenamiento */ }
+    });
+    aviso.append(p, enlace, cerrar);
+    document.body.append(aviso);
+  }
   raiz.classList.remove("traduciendo");
 })();

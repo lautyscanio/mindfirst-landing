@@ -1,0 +1,25 @@
+# MIND FIRST · https://mindfirst.ar
+# Todo el sitio es publico. Se permiten los buscadores y todos los bots de IA: busqueda, respuestas y entrenamiento.
+# (Decision del 2026-12-10. Para excluir el entrenamiento: Disallow / para GPTBot, ClaudeBot, Google-Extended,
+# Applebot-Extended, CCBot y meta-externalagent, y ai-train=no.)
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+# Bots de IA, con nombre para que la decision quede explicita
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+Allow: /
+
+Sitemap: https://mindfirst.ar/sitemap.xml

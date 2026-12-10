@@ -1,0 +1,15 @@
+name: verificar
+# Las paginas /es/ y /pt/, el bloque SEO, el sitemap y el hash del CSP salen de herramientas/generar.mjs.
+# Si alguien edita index.html o i18n.js y no lo corre, esto falla antes de que Cloudflare publique algo a medias.
+on:
+  push:
+  pull_request:
+jobs:
+  generado-al-dia:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node herramientas/generar.mjs --verificar

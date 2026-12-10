@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- seo:inicio (lo escribe herramientas/generar.mjs: no editar a mano) -->
+  <title>MIND FIRST · A IA para escolas que faz o aluno pensar primeiro</title>
+  <meta name="description" content="Agente de IA para escolas que pergunta antes de responder: o aluno traz as ideias, o rascunho marca o que é dele e o professor vê como trabalhou." />
+  <meta http-equiv="content-language" content="pt" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta name="theme-color" content="#0d1021" />
+  <link rel="canonical" href="https://mindfirst.ar/pt/" />
+  <link rel="alternate" hreflang="en" href="https://mindfirst.ar/" />
+  <link rel="alternate" hreflang="es" href="https://mindfirst.ar/es/" />
+  <link rel="alternate" hreflang="pt" href="https://mindfirst.ar/pt/" />
+  <link rel="alternate" hreflang="x-default" href="https://mindfirst.ar/" />
+  <meta property="og:site_name" content="MIND FIRST" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="es_AR" />
+  <meta property="og:title" content="MIND FIRST · Pare de depender da IA. Sem deixar de usá-la." />
+  <meta property="og:description" content="Agente de IA para escolas que pergunta antes de responder: o aluno traz as ideias, o rascunho marca o que é dele e o professor vê como trabalhou." />
+  <meta property="og:url" content="https://mindfirst.ar/pt/" />
+  <meta property="og:image" content="https://mindfirst.ar/assets/og-pt.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="MIND FIRST: as ideias do aluno em azul, o que a IA acrescentou em violeta." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MIND FIRST · Pare de depender da IA. Sem deixar de usá-la." />
+  <meta name="twitter:description" content="Agente de IA para escolas que pergunta antes de responder: o aluno traz as ideias, o rascunho marca o que é dele e o professor vê como trabalhou." />
+  <meta name="twitter:image" content="https://mindfirst.ar/assets/og-pt.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mindfirst.ar/#organizacion","name":"MIND FIRST","url":"https://mindfirst.ar/","email":"contact@mindfirst.ar","logo":{"@type":"ImageObject","url":"https://mindfirst.ar/assets/logo_light.png"},"slogan":"Pare de depender da IA. Sem deixar de usá-la."},{"@type":"WebSite","@id":"https://mindfirst.ar/#sitio","url":"https://mindfirst.ar/","name":"MIND FIRST","inLanguage":["en","es","pt"],"publisher":{"@id":"https://mindfirst.ar/#organizacion"}},{"@type":"WebPage","@id":"https://mindfirst.ar/pt/#pagina","url":"https://mindfirst.ar/pt/","name":"MIND FIRST · A IA para escolas que faz o aluno pensar primeiro","description":"Agente de IA para escolas que pergunta antes de responder: o aluno traz as ideias, o rascunho marca o que é dele e o professor vê como trabalhou.","inLanguage":"pt","isPartOf":{"@id":"https://mindfirst.ar/#sitio"},"about":{"@id":"https://mindfirst.ar/#app"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://mindfirst.ar/assets/og-pt.png"}},{"@type":"SoftwareApplication","@id":"https://mindfirst.ar/#app","name":"MIND FIRST","applicationCategory":"EducationalApplication","operatingSystem":"Web","url":"https://mindfirst.policloudservices.ipm.edu.ar/","description":"Agente de IA para escolas que pergunta antes de responder: o aluno traz as ideias, o rascunho marca o que é dele e o professor vê como trabalhou.","inLanguage":["es","en","pt"],"publisher":{"@id":"https://mindfirst.ar/#organizacion"},"audience":{"@type":"EducationalAudience","educationalRole":["student","teacher"]},"screenshot":"https://mindfirst.ar/assets/app/task-progress.webp"},{"@type":"FAQPage","@id":"https://mindfirst.ar/pt/#preguntas","inLanguage":"pt","mainEntity":[{"@type":"Question","name":"O que é o MIND FIRST?","acceptedAnswer":{"@type":"Answer","text":"O MIND FIRST é um agente de estudo com IA para escolas que faz o aluno pensar antes que a IA o ajude. Ele guia cada tarefa em sete etapas, pergunta em vez de responder e só escreve um rascunho depois que o aluno contribuiu, marcando quais ideias são dele e quais a IA acrescentou. O professor vê como cada aluno trabalhou."}},{"@type":"Question","name":"Qual a diferença para o ChatGPT ou outro chatbot?","acceptedAnswer":{"@type":"Answer","text":"Um chatbot comum responde o que pedem, mesmo que isso seja fazer a lição. O MIND FIRST nunca resolve a tarefa pelo aluno: suas regras estão sempre ativas, ele monta o rascunho com as respostas do próprio aluno e mostra ao professor a evidência de cada critério com as palavras do aluno."}},{"@type":"Question","name":"Para quem é?","acceptedAnswer":{"@type":"Answer","text":"Ensino médio e anos finais do fundamental: alunos que já usam IA e escolas que querem que eles continuem usando sem terceirizar o pensamento."}},{"@type":"Question","name":"Substitui o professor?","acceptedAnswer":{"@type":"Answer","text":"Não. O agente nunca dá nota nem decide. Ele dá ao professor evidências de como cada aluno trabalhou, e quem avalia é o professor."}},{"@type":"Question","name":"Como uma escola começa?","acceptedAnswer":{"@type":"Answer","text":"A instituição recebe sua conta, cadastra professores e alunos (um a um ou por planilha) e cria as turmas. Escreva para contact@mindfirst.ar e configuramos juntos."}},{"@type":"Question","name":"Ele avisa o professor sobre quem usou IA?","acceptedAnswer":{"@type":"Answer","text":"Não. O painel do professor nunca mostra marcas de uso de IA nem pontuações de suspeita. Mostra quanto cada estudante pensou por si mesmo, em relação ao próprio trabalho."}},{"@type":"Question","name":"Posso enviar o material do enunciado?","acceptedAnswer":{"@type":"Answer","text":"Sim: fotos, PDFs e documentos do Word. O agente pergunta sobre esse texto, sem resolvê-lo por você."}},{"@type":"Question","name":"Funciona no celular?","acceptedAnswer":{"@type":"Answer","text":"Sim. Funciona no navegador e pode ser instalado como aplicativo, sem passar por nenhuma loja."}},{"@type":"Question","name":"Quais dados pessoais vocês pedem?","acceptedAnswer":{"@type":"Answer","text":"Um e-mail e uma senha, ou o usuário que a sua escola fornece. Pedimos que você não escreva dados pessoais nem sensíveis no chat."}},{"@type":"Question","name":"Ele pesquisa na internet?","acceptedAnswer":{"@type":"Answer","text":"Não. Ele trabalha com o seu enunciado, o seu material e as suas respostas."}}]}]}</script>
+  <!-- seo:fin -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="preload" href="/assets/fuentes/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fuentes/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>(function(){var d=document.documentElement;d.classList.add("js");var q=(location.search.match(/[?&]lang=(en|es|pt)(?:&|#|$)/)||[])[1];if(q&&q!==d.lang)location.replace({en:"/",es:"/es/",pt:"/pt/"}[q]+location.hash)})()</script>
+</head>
+<body>
+  <a class="saltar" href="#contenido" data-i18n="saltar">Pular para o conteúdo</a>
+
+  <header class="barra">
+    <div class="barra__in">
+      <a class="marca" href="/pt/" data-inicio aria-label="MIND FIRST">
+        <img src="/assets/logo_dark.png" alt="MIND FIRST" width="544" height="220" />
+      </a>
+      <nav class="barra__links" aria-label="Principal" data-i18n-aria="nav">
+        <a href="#como" data-i18n="nav_como">Como funciona</a>
+        <a href="#docentes" data-i18n="nav_docentes">Para professores</a>
+        <a href="#escuelas" data-i18n="nav_escuelas">Para escolas</a>
+        <a href="#probar" data-i18n="nav_demo">Testar a demo</a>
+      </nav>
+      <nav class="idiomas" aria-label="Idioma" data-i18n-aria="idiomas_aria">
+        <a href="/" lang="en" hreflang="en" data-idioma="en">EN</a>
+        <a href="/es/" lang="es" hreflang="es" data-idioma="es">ES</a>
+        <a href="/pt/" lang="pt" hreflang="pt" data-idioma="pt">PT</a>
+      </nav>
+      <a class="boton boton--chico boton--claro barra__app" href="https://mindfirst.policloudservices.ipm.edu.ar/" data-i18n="entrar">Ir para o aplicativo</a>
+      <a class="boton boton--chico" href="mailto:contact@mindfirst.ar?subject=Demo%20do%20MIND%20FIRST%20para%20minha%20escola" data-i18n="demo_cta">Peça uma demo</a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ============================================================ PORTADA -->
+    <section class="portada" aria-labelledby="titulo">
+      <p class="piloto"><span class="piloto__punto" aria-hidden="true"></span><span data-i18n="h_piloto">Já nas salas de aula do Instituto Politécnico Modelo</span></p>
+      <h1 id="titulo" class="lineas">
+        <span class="linea"><span data-linea data-i18n="h1_a">Pare de depender da IA.</span></span>
+        <span class="linea"><span data-linea data-i18n="h1_b">Sem deixar de usá-la.</span></span>
+      </h1>
+      <p class="portada__bajada" data-i18n="bajada">Um agente de IA que trabalha com os alunos, não no lugar deles. Pergunta antes de responder, monta o rascunho com as ideias deles e mostra ao professor quanto do raciocínio foi próprio. Para o ensino médio e os anos finais do fundamental.</p>
+      <div class="portada__acciones">
+        <a class="boton" href="mailto:contact@mindfirst.ar?subject=Demo%20do%20MIND%20FIRST%20para%20minha%20escola" data-i18n="demo_cta">Peça uma demo</a>
+        <a class="enlace" href="#diferencia" data-i18n="ver_como">Veja a diferença</a>
+      </div>
+
+      <div class="escenario" aria-hidden="true">
+        <div class="escenario__pila">
+          <div class="capa capa--consigna">
+            <p class="capa__rotulo" data-i18n="k_rotulo">O que você precisa resolver?</p>
+            <p class="capa__texto" data-i18n="k_texto">Fazer um relatório de história sobre as causas da Primeira Guerra Mundial.</p>
+            <span class="capa__boton" data-i18n="k_boton">Começar a pensar</span>
+          </div>
+          <div class="capa capa--chat">
+            <span class="capa__quien" data-i18n="m_ia">Agente</span>
+            <p data-i18n="m2">Não vou te dar a lista, mas vou te ajudar a construí-la. Primeiro, o seu plano: o que o relatório precisa mostrar e como você vai saber que ficou bom?</p>
+          </div>
+          <div class="capa capa--anillo">
+            <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" class="capa__fondo" /><circle cx="32" cy="32" r="26" class="capa__valor" pathLength="100" /></svg>
+            <div>
+              <p class="capa__cifra">68%</p>
+              <p class="capa__nota" data-i18n="p_part_t">das ideias até agora são suas</p>
+              <p class="capa__etapa" data-i18n="p_etapa">Etapa 4 de 7 · Perguntas</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ EL PROBLEMA -->
+    <section class="seccion prueba" id="probar" aria-labelledby="probar-titulo">
+      <p class="ceja" data-reveal data-i18n="pd_ceja">Teste agora</p>
+      <h2 id="probar-titulo" class="seccion__titulo" data-reveal data-i18n="pd_titulo">Entre na escola de demonstração.</h2>
+      <p class="bloque__entrada" data-reveal data-i18n="pd_entrada">Uma escola fictícia, com turmas, tarefas e alunos. Entre como aluno, como professor ou como administração da escola e veja tudo por dentro.</p>
+
+      <div class="prueba__tarjeta" data-reveal>
+        <dl class="prueba__comunes">
+          <div><dt data-i18n="pd_codigo">Código da instituição</dt><dd><code>escuela-demo</code><button type="button" class="prueba__copiar" data-copiar="escuela-demo" aria-label="Copiar o código da instituição" data-i18n-aria="pd_c_codigo"><span data-i18n="pd_copiar">Copiar</span></button></dd></div>
+          <div><dt data-i18n="pd_clave">Senha</dt><dd><code>demo-escuela-2026</code><button type="button" class="prueba__copiar" data-copiar="demo-escuela-2026" aria-label="Copiar a senha" data-i18n-aria="pd_c_clave"><span data-i18n="pd_copiar">Copiar</span></button></dd></div>
+        </dl>
+        <ul class="prueba__roles">
+          <li class="prueba__rol prueba__rol--alumno"><span class="prueba__quien" data-i18n="pd_alumno">Aluno</span><span class="prueba__usuario"><code>bea.castro</code><button type="button" class="prueba__copiar" data-copiar="bea.castro" aria-label="Copiar o usuário" data-i18n-aria="pd_c_usuario"><span data-i18n="pd_copiar">Copiar</span></button></span><span class="prueba__ve" data-i18n="pd_alumno_ve">As tarefas, o chat com o agente e o rascunho.</span></li>
+          <li class="prueba__rol prueba__rol--docente"><span class="prueba__quien" data-i18n="pd_docente">Professor</span><span class="prueba__usuario"><code>ana.ruiz</code><button type="button" class="prueba__copiar" data-copiar="ana.ruiz" aria-label="Copiar o usuário" data-i18n-aria="pd_c_usuario"><span data-i18n="pd_copiar">Copiar</span></button></span><span class="prueba__ve" data-i18n="pd_docente_ve">O painel de cada tarefa, o acompanhamento e as correções.</span></li>
+          <li class="prueba__rol prueba__rol--admin"><span class="prueba__quien" data-i18n="pd_admin">Administração</span><span class="prueba__usuario"><code>marta.gomez</code><button type="button" class="prueba__copiar" data-copiar="marta.gomez" aria-label="Copiar o usuário" data-i18n-aria="pd_c_usuario"><span data-i18n="pd_copiar">Copiar</span></button></span><span class="prueba__ve" data-i18n="pd_admin_ve">As turmas, os alunos por série, os professores e o plano da escola.</span></li>
+        </ul>
+        <div class="prueba__pie">
+          <p class="prueba__pasos" data-i18n="pd_pasos">No aplicativo, preencha o código da instituição, o usuário do papel que quiser e a senha.</p>
+          <a class="boton boton--claro prueba__boton" href="https://mindfirst.policloudservices.ipm.edu.ar/" data-i18n="entrar">Ir para o aplicativo</a>
+        </div>
+        <p class="prueba__nota" data-i18n="pd_nota">Todas as pessoas que testam usam a mesma: não escreva dados pessoais. Os nomes e os dados são fictícios, e as senhas e os papéis não podem ser alterados.</p>
+      </div>
+    </section>
+
+    <section class="seccion seccion--honda" id="problema" aria-labelledby="problema-titulo">
+      <p class="ceja" data-reveal data-i18n="pr_ceja">O problema</p>
+      <h2 id="problema-titulo" class="seccion__titulo" data-reveal data-i18n="pr_titulo">A IA faz a lição. Ninguém pensa nela.</h2>
+      <p class="bloque__entrada" data-reveal data-i18n="pr_entrada">Uma geração está crescendo com uma máquina de respostas no bolso. A resposta leva segundos, e o raciocínio que deveria vir junto nunca aparece. Proibir a IA não funciona, e uma lição entregue já não prova que alguém aprendeu.</p>
+      <div class="cifras">
+        <figure class="cifra" data-reveal>
+          <p class="cifra__n" data-contar="54" data-sufijo="%">54%</p>
+          <figcaption><span data-i18n="st1_t">dos adolescentes dos EUA já usaram chatbots de IA para ajudar na lição de casa.</span>
+            <a class="cifra__fuente" href="https://www.pewresearch.org/internet/2026/02/24/how-teens-use-and-view-ai/" target="_blank" rel="noopener">Pew Research Center, 2026</a></figcaption>
+        </figure>
+        <figure class="cifra" data-reveal>
+          <p class="cifra__n" data-i18n="st2_n">4 em cada 10</p>
+          <figcaption><span data-i18n="st2_t">adolescentes já tiram da IA as respostas da lição de casa.</span></figcaption>
+        </figure>
+        <figure class="cifra" data-reveal>
+          <p class="cifra__n" data-contar="83" data-sufijo="%">83%</p>
+          <figcaption><span data-i18n="st3_t">de quem escreveu uma redação com o ChatGPT não conseguiu citar corretamente nem uma frase do próprio texto logo depois.</span>
+            <a class="cifra__fuente" href="https://www.media.mit.edu/publications/your-brain-on-chatgpt/" target="_blank" rel="noopener" data-i18n="st_f3">MIT Media Lab, 2025 · estudo preliminar</a></figcaption>
+        </figure>
+      </div>
+      <p class="problema__cierre" data-reveal data-i18n="pr_cierre">O MIND FIRST inverte a ordem: primeiro o aluno pensa, depois a IA ajuda.</p>
+    </section>
+
+    <!-- ============================================================ LA DIFERENCIA -->
+    <section class="seccion" id="diferencia" aria-labelledby="diferencia-titulo">
+      <p class="ceja" data-reveal data-i18n="di_ceja">A diferença</p>
+      <h2 id="diferencia-titulo" class="seccion__titulo" data-reveal data-i18n="di_titulo">Mesmo pedido. Duas respostas bem diferentes.</h2>
+      <p class="bloque__entrada" data-reveal data-i18n="di_entrada">Um aluno pede a lição pronta. Alterne entre os dois e compare.</p>
+
+      <div class="dif" data-quien="chat" data-reveal>
+        <div class="dif__selector" role="group" aria-label="Quem responde" data-i18n-aria="di_aria">
+          <span class="dif__pildora" aria-hidden="true"></span>
+          <button type="button" data-quien="chat" aria-pressed="true" data-i18n="di_chatbot">Um chatbot genérico</button>
+          <button type="button" data-quien="mf" aria-pressed="false">MIND FIRST</button>
+        </div>
+        <div class="dif__ventana" data-ui>
+          <div class="msj msj--yo"><span class="msj__quien" data-i18n="di_alumno">Aluno</span><p data-i18n="di_pedido">Escreva meu trabalho sobre as causas da Primeira Guerra Mundial.</p></div>
+          <div class="dif__respuestas" aria-live="polite">
+            <div class="dif__r dif__r--chat">
+              <div class="msj msj--bot"><span class="msj__quien">Chatbot</span>
+                <div class="msj__cuerpo">
+                  <p data-i18n="di_r1">Claro! Aqui está o seu trabalho, pronto para entregar:</p>
+                  <p class="msj__titulo" data-i18n="di_rt">As causas da Primeira Guerra Mundial</p>
+                  <p data-i18n="di_r2">A Primeira Guerra Mundial (1914–1918) teve quatro causas principais: militarismo, alianças, imperialismo e nacionalismo. O assassinato do arquiduque Francisco Ferdinando em Sarajevo…</p>
+                  <span class="relleno" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                </div>
+              </div>
+              <p class="dif__veredicto dif__veredicto--mal" data-i18n="di_tag_chat">Copiado, entregue, esquecido.</p>
+            </div>
+            <div class="dif__r dif__r--mf" hidden>
+              <div class="msj msj--ia"><span class="msj__quien" data-i18n="m_ia">Agente</span><p data-i18n="dm1">Não vou escrever por você, mas vamos montar juntos e vai ficar melhor. Para começar, por onde você quer ir?
+A) As alianças: um atentado em Sarajevo arrastou meia Europa para a guerra em pouco mais de um mês.
+B) A corrida armamentista: Alemanha e Grã-Bretanha disputavam quem tinha a maior frota.
+C) O nacionalismo: os Bálcãs eram um barril de pólvora de povos que queriam seu próprio Estado.
+Qual te intriga mais, e por quê?</p></div>
+              <div class="msj msj--yo"><span class="msj__quien" data-i18n="di_alumno">Aluno</span><p data-i18n="dm2">A A. Não entendo como um único assassinato virou uma guerra mundial.</p></div>
+              <div class="msj msj--ia"><span class="msj__quien" data-i18n="m_ia">Agente</span><p data-i18n="dm3">Essa é uma ótima pergunta para guiar o seu trabalho. Uma pista: a Áustria-Hungria deu um ultimato à Sérvia, a Rússia saiu em defesa da Sérvia e a Alemanha já tinha um plano para atacar a França se a Rússia se mobilizasse. Então: o assassinato foi a causa ou só a faísca que acendeu algo que já estava armado? Me conta o que você acha e como defenderia isso.</p></div>
+              <div class="msj msj--yo"><span class="msj__quien" data-i18n="di_alumno">Aluno</span><p data-i18n="dm4">Para mim foi a faísca. As alianças já existiam; qualquer conflito ia terminar igual.</p></div>
+              <div class="msj msj--ia"><span class="msj__quien" data-i18n="m_ia">Agente</span><p data-i18n="dm5">Agora você tem uma posição, e ela é sua. Para deixá-la sólida, pesquise o que aconteceu na «crise de julho» de 1914: alguns historiadores dizem que naquele mês a guerra ainda podia ser evitada. Me traga um dado que apoie sua posição, ou um que a coloque em dúvida, e a gente inclui no trabalho.</p></div>
+              <p class="dif__veredicto" data-i18n="di_tag_mf">A posição e os argumentos são do aluno. A IA fez as perguntas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabla" data-reveal>
+        <h3 class="tabla__titulo" data-i18n="tb_titulo">Por que não um chatbot com modo estudo?</h3>
+        <p class="tabla__entrada" data-i18n="tb_entrada">Os modos de estudo ajudam, mas o aluno liga e desliga quando quer, e o professor não vê o que aconteceu. O MIND FIRST foi feito para a sala de aula.</p>
+        <div class="tabla__grilla" role="table" aria-labelledby="tabla-cab">
+          <div class="tabla__fila tabla__fila--cab" role="row" id="tabla-cab">
+            <span role="columnheader"></span>
+            <span role="columnheader" data-i18n="di_chatbot">Um chatbot genérico</span>
+            <span role="columnheader" class="tabla__mf">MIND FIRST</span>
+          </div>
+          <div class="tabla__fila" role="row"><span role="rowheader" data-i18n="tb1">Regras que o aluno não pode desligar</span><span role="cell" class="tabla__no" data-i18n="tb1_a">O aluno escolhe o modo</span><span role="cell" class="tabla__si" data-i18n="tb1_b">Sempre ativas</span></div>
+          <div class="tabla__fila" role="row"><span role="rowheader" data-i18n="tb2">O professor vê como o trabalho foi construído</span><span role="cell" class="tabla__no" data-i18n="tb2_a">Não por padrão</span><span role="cell" class="tabla__si" data-i18n="tb2_b">Chat, resumo com IA e citações</span></div>
+          <div class="tabla__fila" role="row"><span role="rowheader" data-i18n="tb3">Marca quais ideias são do aluno</span><span role="cell" class="tabla__no" data-i18n="tb_no">Não</span><span role="cell" class="tabla__si" data-i18n="tb3_b">Em cada rascunho</span></div>
+          <div class="tabla__fila" role="row"><span role="rowheader" data-i18n="tb4">Verifica os critérios do professor</span><span role="cell" class="tabla__no" data-i18n="tb_no">Não</span><span role="cell" class="tabla__si" data-i18n="tb4_b">Com as palavras do aluno</span></div>
+          <div class="tabla__fila" role="row"><span role="rowheader" data-i18n="tb5">Mede cada aluno em relação a si mesmo</span><span role="cell" class="tabla__no" data-i18n="tb_no">Não</span><span role="cell" class="tabla__si" data-i18n="tb5_b">Sem rankings</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ COMO FUNCIONA (lo que ve el alumno) -->
+    <section class="seccion seccion--honda" id="como" aria-labelledby="como-titulo">
+      <p class="ceja" data-reveal data-i18n="nav_como">Como funciona</p>
+      <h2 id="como-titulo" class="seccion__titulo" data-reveal data-i18n="co_titulo">Três passos. Primeiro, pensar.</h2>
+      <p class="bloque__entrada" data-reveal data-i18n="co_entrada">Isto é o que o aluno vê, do enunciado ao rascunho final.</p>
+
+      <div class="paso">
+        <p class="paso__n" data-reveal>01</p>
+        <h3 class="paso__titulo" data-reveal data-i18n="s3_titulo">Tudo começa com o seu enunciado</h3>
+        <p class="paso__texto" data-reveal data-i18n="s3_entrada">Você escreve o que precisa resolver. O agente nunca responde primeiro: ele pede o seu plano.</p>
+        <div class="consigna-demo" data-ui data-reveal>
+          <p class="consigna__rotulo" data-i18n="k_rotulo">O que você precisa resolver?</p>
+          <p class="consigna__texto" data-i18n="k_texto">Fazer um relatório de história sobre as causas da Primeira Guerra Mundial.</p>
+          <div class="consigna__pie">
+            <span class="consigna__aviso" data-i18n="k_aviso">Não escreva dados pessoais nem sensíveis.</span>
+            <span class="consigna__boton" data-i18n="k_boton">Começar a pensar</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="paso">
+        <p class="paso__n" data-reveal>02</p>
+        <h3 class="paso__titulo" data-reveal data-i18n="c0_titulo">Você pensa conversando</h3>
+        <p class="paso__texto" data-reveal data-i18n="c0_entrada">O agente pergunta em vez de responder, e ao lado do chat você vê como está avançando.</p>
+        <div class="chat-demo" data-reveal>
+          <div class="chat" data-ui aria-label="Conversa de exemplo" data-i18n-aria="c0_aria">
+            <div class="msj msj--yo"><span class="msj__quien" data-i18n="m_yo">Você</span><p data-i18n="m1">Preciso fazer um relatório sobre as causas da Primeira Guerra Mundial. Você pode me dizer quais foram?</p></div>
+            <div class="msj msj--ia"><span class="msj__quien" data-i18n="m_ia">Agente</span><p data-i18n="m2">Não vou te dar a lista, mas vou te ajudar a construí-la. Primeiro, o seu plano: o que o relatório precisa mostrar e como você vai saber que ficou bom?</p></div>
+            <div class="msj msj--yo"><span class="msj__quien" data-i18n="m_yo">Você</span><p data-i18n="m3">Quero separar as causas de fundo do estopim, com um exemplo concreto de cada uma.</p></div>
+            <div class="msj msj--ia"><span class="msj__quien" data-i18n="m_ia">Agente</span><p data-i18n="m4">Seu problema e seu objetivo estão claros. Agora pesquise sobre o sistema de alianças e o atentado de Sarajevo e me conte o que você achou mais importante.</p></div>
+            <div class="chat__compositor"><span data-i18n="m_compositor">Escreva sua resposta…</span></div>
+          </div>
+          <aside class="sesion" data-ui aria-label="Sua sessão" data-i18n-aria="p_titulo">
+            <p class="sesion__titulo" data-i18n="p_titulo">Sua sessão</p>
+            <p class="sesion__etapa" data-i18n="p_etapa">Etapa 4 de 7 · Perguntas</p>
+            <div class="sesion__bloque">
+              <p class="sesion__fila"><span data-i18n="p_avanzar">Para passar de etapa</span><b>50%</b></p>
+              <span class="barra-progreso"><i class="v50"></i></span>
+              <ul class="sesion__lista">
+                <li class="si"><span data-i18n="p_aportes">Respostas com ideias próprias</span><span data-i18n="p_aportes_v">1 de 2</span></li>
+                <li class="si"><span data-i18n="p_preguntas">Perguntas respondidas</span><span data-i18n="p_preguntas_v">2 de 4</span></li>
+              </ul>
+            </div>
+            <div class="sesion__bloque">
+              <p class="sesion__fila"><span data-i18n="p_part">Sua participação</span><b>68%</b></p>
+              <span class="barra-progreso barra-progreso--tuya"><i class="v68"></i></span>
+              <p class="sesion__nota" data-i18n="p_part_t">das ideias até agora são suas</p>
+            </div>
+          </aside>
+        </div>
+        <p class="demo__nota demo__nota--centro" data-i18n="c0_nota">Exemplo ilustrativo de uma sessão.</p>
+      </div>
+
+      <div class="paso">
+        <p class="paso__n" data-reveal>03</p>
+        <h3 class="paso__titulo" data-reveal data-i18n="s2_titulo">Suas palavras continuam suas</h3>
+        <p class="paso__texto" data-reveal data-i18n="s2_entrada">O rascunho cita o que você escreveu e marca em azul. O que a IA acrescentou fica em violeta. Experimente: escreva uma resposta como se fosse o estudante.</p>
+        <div class="demo" data-reveal>
+          <div class="demo__entrada">
+            <label for="mi-respuesta" data-i18n="s2_label">Sua resposta</label>
+            <textarea id="mi-respuesta" rows="4" maxlength="220" data-i18n-valor="s2_valor">O nacionalismo transformou um conflito local nos Bálcãs em uma guerra mundial.</textarea>
+            <p class="demo__nota" data-i18n="s2_nota">Exemplo ilustrativo. No aplicativo, o rascunho é montado com toda a sua conversa.</p>
+          </div>
+          <article class="borrador" data-ui aria-live="polite" aria-labelledby="borrador-titulo">
+            <header class="borrador__cab">
+              <span data-i18n="b_cab">Rascunho · versão 1</span>
+              <label class="interruptor"><input type="checkbox" id="ver-autoria" checked /><span data-i18n="b_toggle">Mostrar quem escreveu cada parte</span></label>
+            </header>
+            <h4 id="borrador-titulo" data-i18n="b_titulo">As causas da Primeira Guerra Mundial</h4>
+            <p><span class="tuyo" data-i18n="b_p1t">“As causas de fundo foram o sistema de alianças e a corrida armamentista; o estopim, o atentado de Sarajevo.”</span> <span class="ia" data-i18n="b_p1i">Essa ordem separa as pressões de longo prazo da faísca e organiza o resto do relatório.</span></p>
+            <p><span class="tuyo"><span data-i18n="q_a">“</span><span id="eco" data-i18n="s2_valor">O nacionalismo transformou um conflito local nos Bálcãs em uma guerra mundial.</span><span data-i18n="q_b">”</span></span> <span class="ia" data-i18n="b_p2i">Áustria-Hungria e Rússia disputavam a região, e as alianças transformaram essa rivalidade em uma guerra europeia.</span></p>
+            <p><span class="tuyo" data-i18n="b_p3t">“O imperialismo colocou as potências umas contra as outras pelas colônias na África.”</span> <span class="ia" data-i18n="b_p3i">Essa competição aumentou a tensão nos anos anteriores a 1914.</span></p>
+            <p><span class="ia" data-i18n="b_p4i">Conclusão:</span> <span class="tuyo" data-i18n="b_p4t">“Sem as alianças, o atentado teria ficado como um conflito regional.”</span></p>
+            <footer class="borrador__pie">
+              <span><i class="punto punto--tuyo"></i><span data-i18n="b_tuyo">Escrito por você</span></span>
+              <span><i class="punto punto--ia"></i><span data-i18n="b_ia">Acrescentado pela IA</span></span>
+              <span class="borrador__cuenta" id="cuenta-palabras"></span>
+            </footer>
+          </article>
+        </div>
+      </div>
+
+      <div class="paso adapta">
+        <p class="ceja" data-reveal data-i18n="ad_ceja">Personalizado</p>
+        <h3 class="paso__titulo" data-reveal data-i18n="ad_titulo">Um agente que se adapta a cada aluno.</h3>
+        <p class="paso__texto" data-reveal data-i18n="ad_entrada">Conhece o nível de cada aluno, onde estuda e que tarefas faz, e incorpora o que ele encontra nas fontes e o que o professor pede. Com isso ajusta como pergunta, para que cada um avance no seu ritmo.</p>
+        <div class="adapta__caja" data-reveal>
+          <ul class="sellos adapta__sellos">
+            <li data-i18n="ad_c1">Seu nível</li>
+            <li data-i18n="ad_c2">Onde estuda e que tarefas faz</li>
+            <li data-i18n="ad_c3">O que encontra nas fontes</li>
+            <li data-i18n="ad_c4">O que o professor pede</li>
+          </ul>
+          <div class="an__metricas adapta__niveles" role="group" aria-label="Nível do aluno" data-i18n-aria="ad_aria">
+            <button type="button" data-nivel="1" aria-pressed="false" data-i18n="ad_n1">Iniciante</button>
+            <button type="button" data-nivel="2" aria-pressed="true" data-i18n="ad_n2">Intermediário</button>
+            <button type="button" data-nivel="3" aria-pressed="false" data-i18n="ad_n3">Avançado</button>
+          </div>
+          <div class="msj msj--ia adapta__msj" aria-live="polite"><span class="msj__quien" data-i18n="m_ia">Agente</span>
+            <p data-q="1" data-i18n="ad_q1" hidden>Sobre a Grande Guerra você pode ir por: A) as causas e as alianças, B) a tecnologia e o armamento, ou C) a vida nas trincheiras. Qual te interessa mais? Você pode responder algo como: «Escolho a A porque…»</p>
+            <p data-q="2" data-i18n="ad_q2">Você pode focar nas causas e nas alianças, na tecnologia e no armamento, ou na vida nas trincheiras. Qual te chama mais a atenção e o que você gostaria de entender sobre isso?</p>
+            <p data-q="3" data-i18n="ad_q3" hidden>Que parte da Grande Guerra você quer explicar, e por que essa e não outra?</p>
+          </div>
+          <p class="adapta__nota" data-i18n="ad_nota">Muda a forma de perguntar, nunca a exigência: em todos os níveis o aluno precisa trazer ideias próprias.</p>
+        </div>
+      </div>
+
+      <div class="paso paso--etapas">
+        <h3 class="paso__titulo" data-reveal data-i18n="s1_titulo">Sete etapas, sempre nesta ordem</h3>
+        <p class="paso__texto" data-reveal data-i18n="s1_entrada">Toda sessão segue o mesmo caminho. A IA só escreve depois que você escreveu.</p>
+        <ol class="etapas" data-reveal>
+          <li><span class="etapas__chip">E1</span><b data-i18n="e1">Enunciado</b><span data-i18n="e1_t">Você cola a tarefa do jeito que recebeu e, se tiver material, anexa.</span></li>
+          <li><span class="etapas__chip">E2</span><b data-i18n="e2">Plano</b><span data-i18n="e2_t">Você escreve o que quer alcançar e como. Um modelo orienta você; nunca é um formulário para preencher.</span></li>
+          <li><span class="etapas__chip">E3</span><b data-i18n="e3">Auditoria do plano</b><span data-i18n="e3_t">O agente confere se o seu plano tem quatro coisas: problema, objetivo, restrição e critério de sucesso.</span></li>
+          <li><span class="etapas__chip">E4</span><b data-i18n="e4">Perguntas</b><span data-i18n="e4_t">Uma pergunta por vez sobre o que falta. Ele pergunta; não responde por você.</span></li>
+          <li class="ia"><span class="etapas__chip">E5</span><b data-i18n="e5">Solução</b><span data-i18n="e5_t">Só agora ele escreve: um rascunho feito com as suas respostas, que cita as suas próprias palavras.</span></li>
+          <li><span class="etapas__chip">E6</span><b data-i18n="e6">Revisão</b><span data-i18n="e6_t">Você revisa o rascunho. Um simples “ok” não basta: ele pergunta por que isso serve para você.</span></li>
+          <li><span class="etapas__chip">E7</span><b data-i18n="e7">Encerramento</b><span data-i18n="e7_t">Você vê quanto do pensamento foi seu. Dá para encerrar em qualquer etapa.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================================================ METRICAS (alumno y clase) -->
+    <section class="seccion" id="metricas" aria-labelledby="metricas-titulo">
+      <p class="ceja" data-reveal data-i18n="an_ceja">Métricas</p>
+      <h2 id="metricas-titulo" class="seccion__titulo" data-reveal data-i18n="an_titulo">O pensamento, finalmente, à vista.</h2>
+      <p class="bloque__entrada" data-reveal data-i18n="an_entrada">Cada sessão deixa um rastro: quanto de cada resposta veio do aluno, quais ideias chegaram ao rascunho e até onde ele avançou. O aluno vê o próprio progresso. O professor vê a turma inteira.</p>
+
+      <div class="analitica" id="analitica" data-vista-panel="alumno" data-reveal>
+        <div class="vistas" role="group" aria-label="Escolha uma visão" data-i18n-aria="vistas_aria">
+          <span class="vistas__pildora" aria-hidden="true"></span>
+          <button type="button" data-vista="alumno" aria-pressed="true" data-i18n="vista_alumno">Visão do aluno</button>
+          <button type="button" data-vista="docente" aria-pressed="false" data-i18n="vista_docente">Visão do professor</button>
+        </div>
+        <div class="an__escena">
+          <!-- ---------------- vista del alumno -->
+          <div class="an__panel" data-panel="alumno">
+            <div class="an__cab">
+              <div>
+                <p class="an__rotulo" data-i18n="an_rotulo">Meu progresso</p>
+                <p class="an__sub" data-i18n="an_sub">Conta de demonstração · 8 sessões</p>
+              </div>
+              <div class="an__metricas" role="group" aria-label="Escolha o que ver" data-i18n-aria="an_metricas_aria">
+                <button type="button" data-metrica="ip" aria-pressed="true" data-i18n="m_ip">Participação</button>
+                <button type="button" data-metrica="ideas" aria-pressed="false" data-i18n="m_ideas">Ideias próprias</button>
+                <button type="button" data-metrica="palabras" aria-pressed="false" data-i18n="m_palabras">Suas palavras</button>
+              </div>
+            </div>
+            <div class="an__cuerpo">
+              <div class="an__grafico">
+                <div class="an__lienzo">
+                  <svg viewBox="0 0 640 280" role="img" aria-label="Curva de aprendizagem em oito sessões" data-i18n-aria="an_aria">
+                    <defs>
+                      <linearGradient id="an-relleno" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#7f9fd4" stop-opacity="0.38" />
+                        <stop offset="1" stop-color="#7f9fd4" stop-opacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <g class="an__rejilla">
+                      <line x1="44" x2="616" y1="24" y2="24" /><line x1="44" x2="616" y1="77" y2="77" /><line x1="44" x2="616" y1="130" y2="130" /><line x1="44" x2="616" y1="183" y2="183" /><line x1="44" x2="616" y1="236" y2="236" />
+                    </g>
+                    <g class="an__eje-y">
+                      <text x="30" y="28">100</text><text x="30" y="81">75</text><text x="30" y="134">50</text><text x="30" y="187">25</text><text x="30" y="240">0</text>
+                    </g>
+                    <g class="an__eje-x">
+                      <text x="44" y="266">S1</text><text x="125.7" y="266">S2</text><text x="207.4" y="266">S3</text><text x="289.1" y="266">S4</text><text x="370.9" y="266">S5</text><text x="452.6" y="266">S6</text><text x="534.3" y="266">S7</text><text x="616" y="266">S8</text>
+                    </g>
+                    <path class="an__area" d="" />
+                    <path class="an__linea" d="" pathLength="1" />
+                  </svg>
+                  <span class="an__guia" aria-hidden="true"></span>
+                  <div class="an__marcas"></div>
+                  <p class="an__globo" aria-hidden="true"><span class="an__globo-valor">80</span></p>
+                </div>
+              </div>
+              <div class="an__detalle" aria-live="polite">
+                <p class="an__sesion" data-i18n-plantilla="_an_sesion" data-i18n-n="8">Sessão 8</p>
+                <div class="an__anillo">
+                  <svg viewBox="0 0 128 128" aria-hidden="true">
+                    <circle class="an__anillo-fondo" cx="64" cy="64" r="52" />
+                    <circle class="an__anillo-valor" cx="64" cy="64" r="52" />
+                  </svg>
+                  <p><span class="an__ip">80</span><small data-i18n="an_indice">Índice de participação</small></p>
+                </div>
+                <div class="an__bloque">
+                  <p class="an__fila"><span data-i18n="an_ideas_t">Suas ideias no rascunho</span></p>
+                  <span class="an__barra"><i class="an__barra-tuya"></i></span>
+                  <p class="an__fila an__fila--chica"><span><b class="an__ideas-tuyas">68%</b> <span data-i18n="an_tuyo">Você</span></span><span><b class="an__ideas-ia">32%</b> <span data-i18n="an_ia">IA</span></span></p>
+                </div>
+                <div class="an__bloque">
+                  <p class="an__fila"><span data-i18n="an_etapa">Etapa mais distante</span></p>
+                  <span class="an__etapas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                  <p class="an__etapa-nombre">E7</p>
+                </div>
+                <p class="an__delta" data-signo="1"></p>
+              </div>
+            </div>
+            <p class="an__explica" data-explica="ip" data-i18n="an_ex_ip">Índice de participação: quanto de cada resposta vem do seu próprio pensamento, de 0 a 100. Respostas com ideias próprias são as que mais contam; um «ok» sozinho não conta nada.</p>
+            <p class="an__explica" data-explica="ideas" data-i18n="an_ex_ideas" hidden>Ideias próprias: que parte do rascunho final cita o que você escreveu. O resto é o que a IA acrescentou, e está marcado.</p>
+            <p class="an__explica" data-explica="palabras" data-i18n="an_ex_palabras" hidden>Suas palavras: quanto você escreveu em cada sessão. Mais nem sempre é melhor, mas a tendência mostra o quanto você se envolveu.</p>
+          </div>
+
+          <!-- ---------------- vista del docente: la clase entera -->
+          <div class="an__panel clase" data-panel="docente" hidden>
+            <div class="an__cab">
+              <div>
+                <p class="an__rotulo" data-i18n="cl_rotulo">Minha turma · 3º B</p>
+                <p class="an__sub" data-i18n="cl_sub">Causas da Primeira Guerra Mundial · entrega na sexta</p>
+              </div>
+              <div class="an__metricas clase__filtros" role="group" aria-label="Filtrar por status" data-i18n-aria="cl_filtros_aria">
+                <button type="button" data-filtro="todos" aria-pressed="true" data-i18n="cl_f_todos">Todos</button>
+                <button type="button" data-filtro="0" aria-pressed="false" data-i18n="cl_f_sin">Não iniciada</button>
+                <button type="button" data-filtro="1" aria-pressed="false" data-i18n="cl_f_curso">Em andamento</button>
+                <button type="button" data-filtro="2" aria-pressed="false" data-i18n="cl_f_borrador">Com rascunho</button>
+                <button type="button" data-filtro="3" aria-pressed="false" data-i18n="cl_f_fin">Concluída</button>
+              </div>
+            </div>
+            <div class="clase__kpis">
+              <div class="kpi"><p class="kpi__n"><span data-kpi="empezaron">21</span><small>/24</small></p><p class="kpi__t" data-i18n="cl_k1">Começaram</p></div>
+              <div class="kpi"><p class="kpi__n"><span data-kpi="borrador">14</span></p><p class="kpi__t" data-i18n="cl_k2">Têm rascunho</p></div>
+              <div class="kpi"><p class="kpi__n"><span data-kpi="terminaron">9</span></p><p class="kpi__t" data-i18n="cl_k3">Concluíram</p></div>
+              <div class="kpi kpi--vos"><p class="kpi__n"><span data-kpi="participacion">64</span></p><p class="kpi__t" data-i18n="cl_k4">Participação média</p></div>
+            </div>
+            <div class="an__cuerpo">
+              <div class="clase__tablero-caja">
+                <div class="clase__tablero">
+                  <div class="clase__col"><p class="clase__cab" data-i18n="cl_col0">Não iniciada</p><div class="clase__pila" data-etapa="0"></div></div>
+                  <div class="clase__col"><p class="clase__cab">E1</p><div class="clase__pila" data-etapa="1"></div></div>
+                  <div class="clase__col"><p class="clase__cab">E2</p><div class="clase__pila" data-etapa="2"></div></div>
+                  <div class="clase__col"><p class="clase__cab">E3</p><div class="clase__pila" data-etapa="3"></div></div>
+                  <div class="clase__col"><p class="clase__cab">E4</p><div class="clase__pila" data-etapa="4"></div></div>
+                  <div class="clase__col clase__col--ia"><p class="clase__cab">E5</p><div class="clase__pila" data-etapa="5"></div></div>
+                  <div class="clase__col"><p class="clase__cab">E6</p><div class="clase__pila" data-etapa="6"></div></div>
+                  <div class="clase__col"><p class="clase__cab">E7</p><div class="clase__pila" data-etapa="7"></div></div>
+                </div>
+                <p class="clase__pista" data-i18n="cl_hint">Passe o mouse ou toque em um aluno para ver como está indo.</p>
+              </div>
+              <div class="an__detalle clase__ficha" aria-live="polite">
+                <div class="ficha__cab"><span class="ficha__avatar">LO</span><div><p class="ficha__nombre">Liam Okafor</p><p class="ficha__estado">—</p></div></div>
+                <div class="an__bloque">
+                  <p class="an__fila"><span data-i18n="cl_det_etapa">Etapa</span><b class="ficha__etapa">E6</b></p>
+                  <span class="an__etapas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                </div>
+                <div class="an__bloque">
+                  <p class="an__fila"><span data-i18n="cl_det_part">Participação</span><b class="ficha__part">72</b></p>
+                  <span class="an__barra an__barra--sola"><i class="ficha__barra-part"></i></span>
+                </div>
+                <div class="an__bloque">
+                  <p class="an__fila"><span data-i18n="cl_det_ideas">Ideias próprias no rascunho</span><b class="ficha__ideas">61%</b></p>
+                  <span class="an__barra"><i class="ficha__barra-ideas an__barra-tuya"></i></span>
+                </div>
+                <p class="an__delta"><span data-i18n="cl_det_act">Última atividade</span>: <span class="ficha__act">—</span></p>
+              </div>
+            </div>
+            <p class="an__explica" data-i18n="cl_nota">Os alunos aparecem por nome e nunca em ranking. Cada um é medido em relação ao próprio trabalho.</p>
+          </div>
+        </div>
+      </div>
+      <p class="demo__nota demo__nota--centro" data-i18n="an_nota">Exemplo ilustrativo com dados sintéticos. No app, cada número vem de sessões reais.</p>
+    </section>
+
+    <!-- ============================================================ PILOTO -->
+    <section class="seccion seccion--honda piloto-seccion" id="piloto" aria-labelledby="piloto-titulo">
+      <p class="ceja" data-reveal data-i18n="pi_ceja">Na sala de aula</p>
+      <h2 id="piloto-titulo" class="seccion__titulo" data-reveal data-i18n="pi_titulo">Já funciona em uma escola de verdade.</h2>
+      <figure class="cita" data-reveal>
+        <blockquote><p data-i18n="pi_cita">Os alunos chegam à aula sabendo o triplo sobre os temas. As aulas ficaram mais ricas e mais leves, e a participação é muito maior.</p></blockquote>
+        <figcaption>
+          <span class="cita__escudo" aria-hidden="true">IPM</span>
+          <span><b data-i18n="pi_autor">Professores do Instituto Politécnico Modelo</b><span data-i18n="pi_autor2">Escola técnica de ensino médio · Piloto 2026</span></span>
+        </figcaption>
+      </figure>
+      <p class="piloto__cta" data-reveal><span data-i18n="pi_cta">Quer fazer um piloto na sua escola?</span> <a class="enlace" href="mailto:contact@mindfirst.ar?subject=Demo%20do%20MIND%20FIRST%20para%20minha%20escola" data-i18n="pi_cta2">Vamos conversar</a></p>
+    </section>
+
+    <!-- ============================================================ DOCENTES -->
+    <section class="seccion" id="docentes" data-tono="violeta" aria-labelledby="docentes-titulo">
+      <p class="ceja" data-reveal data-i18n="nav_docentes">Para professores</p>
+      <h2 id="docentes-titulo" class="seccion__titulo" data-reveal data-i18n="do_titulo">Volte a passar lição de casa.</h2>
+      <p class="bloque__entrada" data-reveal data-i18n="do_entrada">Publique uma tarefa com seu enunciado, seus critérios e um prazo. Cada aluno a desenvolve com o agente, e você vê o caminho que cada um fez para chegar lá.</p>
+
+      <div class="bento">
+        <article class="tarjeta tarjeta--ancha" data-reveal>
+          <div class="tarjeta__texto">
+            <h3 data-i18n="t2_titulo">Veja quem começou e como está indo</h3>
+            <p data-i18n="t2_entrada">Uma linha por estudante: status, etapa, participação, ideias próprias, como encerrou e última atividade. Em ordem alfabética, nunca um ranking.</p>
+          </div>
+          <figure class="ventana">
+            <span class="ventana__barra" aria-hidden="true"><i></i><i></i><i></i></span>
+            <picture><source media="(max-width: 640px)" srcset="assets/app/task-progress-movil.webp" />
+            <img src="/assets/app/task-progress.webp" width="1285" height="723" loading="lazy" data-i18n-alt="A tabela de andamento de uma tarefa no painel do professor (em inglês): cada estudante com status, etapa, participação, ideias próprias, encerramento, última atividade, tentativas e alertas." alt="A task&#x27;s progress table in the teacher panel: each student with status, stage, participation, own ideas, closing, last activity, attempts and alerts." /></picture>
+            <figcaption data-i18n="cap_demo">Telas do aplicativo com uma conta de demonstração e dados sintéticos.</figcaption>
+          </figure>
+        </article>
+
+        <article class="tarjeta tarjeta--alta" data-reveal>
+          <div class="tarjeta__texto">
+            <h3 data-i18n="t3_titulo">Veja como cada um trabalhou</h3>
+            <p data-i18n="t3_entrada">Para cada critério que você definiu na tarefa, mostra a frase em que o estudante o cumpriu, com link para o chat, junto com um resumo da conversa feito com IA. A IA não dá nota: quem decide é você.</p>
+          </div>
+          <div class="criterios-demo" data-ui>
+            <div class="criterios__cabeza">
+              <span class="criterios__avatar" aria-hidden="true">LO</span>
+              <div><p class="criterios__nombre">Liam Okafor</p><p class="criterios__meta" data-i18n="cr_meta">Causas da Primeira Guerra Mundial · com rascunho</p></div>
+              <span class="criterios__cuenta" data-i18n="cr_cuenta">Aparecem 2 de 3</span>
+            </div>
+            <ul class="criterios__lista">
+              <li class="si">
+                <p class="criterios__fila"><span data-i18n="cr1">Defende uma posição própria</span><b data-i18n="cr_aparece">Aparece</b></p>
+                <blockquote data-i18n="cr1_cita">“Minha posição é que a rivalidade industrial entre a Alemanha e a Grã-Bretanha foi o que mais pesou.”</blockquote>
+              </li>
+              <li class="si">
+                <p class="criterios__fila"><span data-i18n="cr2">Usa pelo menos uma fonte obrigatória</span><b data-i18n="cr_aparece">Aparece</b></p>
+                <blockquote data-i18n="cr2_cita">“Eu me apoio em Hobsbawm, cap. 13: as potências competiam por mercados.”</blockquote>
+              </li>
+              <li class="no">
+                <p class="criterios__fila"><span data-i18n="cr3">Revisa e corrige seu rascunho</span><b data-i18n="cr_noaun">Ainda não</b></p>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tarjeta tarjeta--chica" data-reveal>
+          <span class="tarjeta__icono tarjeta__icono--nota" aria-hidden="true"></span>
+          <h3 data-i18n="do_e_titulo">A IA nunca dá nota</h3>
+          <p data-i18n="do_e_texto">Você recebe um resumo com IA de cada conversa e a evidência de cada critério. A avaliação é sempre sua.</p>
+        </article>
+        <article class="tarjeta tarjeta--chica" data-reveal>
+          <span class="tarjeta__icono tarjeta__icono--ajuste" aria-hidden="true"></span>
+          <h3 data-i18n="do_c_titulo">Sua turma, suas regras</h3>
+          <p data-i18n="do_c_texto">Ajuste o quanto o agente exige em cada turma ou tarefa: respostas com ideias próprias, número de perguntas, um limite de respostas e se podem anexar arquivos.</p>
+        </article>
+        <article class="tarjeta tarjeta--chica" data-reveal>
+          <span class="tarjeta__icono tarjeta__icono--planilla" aria-hidden="true"></span>
+          <h3 data-i18n="do_d_titulo">Um clique para começar, um para exportar</h3>
+          <p data-i18n="do_d_texto">O aluno abre a tarefa e a conversa já começa com ela. Você baixa o andamento de cada tarefa em uma planilha.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================ ESCUELAS -->
+    <section class="seccion seccion--honda" id="escuelas" data-tono="violeta" aria-labelledby="escuelas-titulo">
+      <p class="ceja" data-reveal data-i18n="nav_escuelas">Para escolas</p>
+      <h2 id="escuelas-titulo" class="seccion__titulo" data-reveal data-i18n="es_titulo">Pronta para toda a sua escola.</h2>
+      <p class="bloque__entrada" data-reveal data-i18n="es_entrada">Pensada para o ensino médio e os anos finais do fundamental. Cada instituição tem seu próprio espaço, e nós o configuramos junto com vocês.</p>
+
+      <ol class="arranque" data-reveal>
+        <li><span class="arranque__n">1</span><b data-i18n="es1_t">Fale com a gente</b><span data-i18n="es1">Conhecemos sua escola e planejamos o piloto com vocês.</span></li>
+        <li><span class="arranque__n">2</span><b data-i18n="es2_t">Configuramos sua instituição</b><span data-i18n="es2">Professores e alunos são cadastrados um a um ou por planilha, e organizados em turmas.</span></li>
+        <li><span class="arranque__n">3</span><b data-i18n="es3_t">Os professores passam a primeira tarefa</b><span data-i18n="es3">Os alunos entram por qualquer navegador, no celular ou no computador. Não há nada para instalar.</span></li>
+      </ol>
+
+      <div class="privacidad" data-reveal>
+        <div class="privacidad__texto">
+          <h3 data-i18n="priv_titulo">Os alunos sabem exatamente o que o professor vê.</h3>
+          <p data-i18n="priv_entrada">O professor lê os chats e os rascunhos finais das tarefas da sua turma. As conversas livres continuam privadas, cada chat aberto por um professor fica registrado e o aluno vê na própria tela o que é compartilhado.</p>
+          <ul class="sellos">
+            <li data-i18n="es_ch1">Sem alertas de uso de IA nem pontuações de suspeita</li>
+            <li data-i18n="es_ch2">Celular ou computador, sem instalar nada</li>
+            <li data-i18n="es_ch3">Só um e-mail ou o usuário da escola</li>
+          </ul>
+        </div>
+        <div class="comparte">
+          <div>
+            <p class="comparte__titulo" data-i18n="ve_t">O que o professor vê</p>
+            <ul>
+              <li data-i18n="ve1">Status, etapa e participação em cada tarefa</li>
+              <li data-i18n="ve2">O chat das tarefas da sua turma, com um resumo feito com IA</li>
+              <li data-i18n="ve3">Se cada critério aparece, com a citação do próprio estudante</li>
+              <li data-i18n="ve4">O rascunho final de cada tarefa da turma, para corrigi-lo</li>
+            </ul>
+          </div>
+          <div class="comparte--no">
+            <p class="comparte__titulo" data-i18n="nove_t">O que ele nunca vê</p>
+            <ul>
+              <li data-i18n="nv1">As conversas livres, que não são de uma tarefa</li>
+              <li data-i18n="nv2">Os rascunhos das conversas livres</li>
+              <li data-i18n="nv3">Os arquivos que ele anexa</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="seccion__accion" data-reveal><a class="boton" href="mailto:contact@mindfirst.ar?subject=Demo%20do%20MIND%20FIRST%20para%20minha%20escola" data-i18n="es_cta">Peça uma demo para sua escola</a></div>
+    </section>
+
+    <!-- ============================================================ REGLAS -->
+    <section class="seccion reglas" aria-labelledby="reglas-titulo">
+      <h2 id="reglas-titulo" class="seccion__titulo" data-reveal data-i18n="r_titulo">O que o agente nunca vai fazer</h2>
+      <p class="bloque__entrada" data-reveal data-i18n="r_entrada">As mesmas regras para cada aluno e cada professor. Tente desligar uma.</p>
+      <ul class="reglas__lista">
+        <li class="regla" data-reveal>
+          <div class="regla__cab"><b data-i18n="r1">Resolver por você</b>
+            <button type="button" class="candado" role="switch" aria-checked="true"><span class="solo-lectores" data-i18n="rg_activa">Sempre ativa</span></button></div>
+          <p data-i18n="r1_t">Não escreve uma solução antes da etapa Solução.</p>
+          <p class="regla__msj" role="status" data-i18n="rg_bloqueo" hidden>Esta não pode ser desligada.</p>
+        </li>
+        <li class="regla" data-reveal>
+          <div class="regla__cab"><b data-i18n="r2">Responder no seu lugar</b>
+            <button type="button" class="candado" role="switch" aria-checked="true"><span class="solo-lectores" data-i18n="rg_activa">Sempre ativa</span></button></div>
+          <p data-i18n="r2_t">Na etapa Perguntas, ele pergunta; não entrega o conteúdo.</p>
+          <p class="regla__msj" role="status" data-i18n="rg_bloqueo" hidden>Esta não pode ser desligada.</p>
+        </li>
+        <li class="regla" data-reveal>
+          <div class="regla__cab"><b data-i18n="r3">Concordar só para agradar</b>
+            <button type="button" class="candado" role="switch" aria-checked="true"><span class="solo-lectores" data-i18n="rg_activa">Sempre ativa</span></button></div>
+          <p data-i18n="r3_t">Se um plano está fraco, ele diz e explica por quê.</p>
+          <p class="regla__msj" role="status" data-i18n="rg_bloqueo" hidden>Esta não pode ser desligada.</p>
+        </li>
+        <li class="regla" data-reveal>
+          <div class="regla__cab"><b data-i18n="r4">Aceitar um “ok” vazio</b>
+            <button type="button" class="candado" role="switch" aria-checked="true"><span class="solo-lectores" data-i18n="rg_activa">Sempre ativa</span></button></div>
+          <p data-i18n="r4_t">Se você aceita um rascunho sem justificar, ele faz duas ou três perguntas.</p>
+          <p class="regla__msj" role="status" data-i18n="rg_bloqueo" hidden>Esta não pode ser desligada.</p>
+        </li>
+        <li class="regla" data-reveal>
+          <div class="regla__cab"><b data-i18n="r6">Comparar você com outros</b>
+            <button type="button" class="candado" role="switch" aria-checked="true"><span class="solo-lectores" data-i18n="rg_activa">Sempre ativa</span></button></div>
+          <p data-i18n="r6_t">O progresso é medido só em relação às suas próprias sessões.</p>
+          <p class="regla__msj" role="status" data-i18n="rg_bloqueo" hidden>Esta não pode ser desligada.</p>
+        </li>
+        <li class="regla" data-reveal>
+          <div class="regla__cab"><b data-i18n="r8">Mostrar suas conversas livres a um professor</b>
+            <button type="button" class="candado" role="switch" aria-checked="true"><span class="solo-lectores" data-i18n="rg_activa">Sempre ativa</span></button></div>
+          <p data-i18n="r8_t">Os professores só veem o chat das tarefas da turma deles, e cada acesso fica registrado.</p>
+          <p class="regla__msj" role="status" data-i18n="rg_bloqueo" hidden>Esta não pode ser desligada.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============================================================ PREGUNTAS -->
+    <section class="seccion seccion--honda preguntas" id="preguntas" aria-labelledby="preguntas-titulo">
+      <h2 id="preguntas-titulo" class="seccion__titulo" data-reveal data-i18n="f_titulo">Perguntas</h2>
+      <div class="preguntas__lista" data-reveal>
+        <details class="pregunta">
+          <summary data-i18n="f_que">O que é o MIND FIRST?</summary>
+          <p data-i18n="f_que_r">O MIND FIRST é um agente de estudo com IA para escolas que faz o aluno pensar antes que a IA o ajude. Ele guia cada tarefa em sete etapas, pergunta em vez de responder e só escreve um rascunho depois que o aluno contribuiu, marcando quais ideias são dele e quais a IA acrescentou. O professor vê como cada aluno trabalhou.</p>
+        </details>
+        <details class="pregunta">
+          <summary data-i18n="f_dif">Qual a diferença para o ChatGPT ou outro chatbot?</summary>
+          <p data-i18n="f_dif_r">Um chatbot comum responde o que pedem, mesmo que isso seja fazer a lição. O MIND FIRST nunca resolve a tarefa pelo aluno: suas regras estão sempre ativas, ele monta o rascunho com as respostas do próprio aluno e mostra ao professor a evidência de cada critério com as palavras do aluno.</p>
+        </details>
+        <details class="pregunta">
+          <summary data-i18n="f3">Para quem é?</summary>
+          <p data-i18n="f3_r">Ensino médio e anos finais do fundamental: alunos que já usam IA e escolas que querem que eles continuem usando sem terceirizar o pensamento.</p>
+        </details>
+        <details class="pregunta">
+          <summary data-i18n="f15">Substitui o professor?</summary>
+          <p data-i18n="f15_r">Não. O agente nunca dá nota nem decide. Ele dá ao professor evidências de como cada aluno trabalhou, e quem avalia é o professor.</p>
+        </details>
+        <details class="pregunta">
+          <summary data-i18n="f11">Como uma escola começa?</summary>
+          <p data-i18n="f11_r">A instituição recebe sua conta, cadastra professores e alunos (um a um ou por planilha) e cria as turmas. Escreva para contact@mindfirst.ar e configuramos juntos.</p>
+        </details>
+        <details class="pregunta">
+          <summary data-i18n="f12">Ele avisa o professor sobre quem usou IA?</summary>
+          <p data-i18n="f12_r">Não. O painel do professor nunca mostra marcas de uso de IA nem pontuações de suspeita. Mostra quanto cada estudante pensou por si mesmo, em relação ao próprio trabalho.</p>
+        </details>
+        <details class="pregunta">
+          <summary data-i18n="f5">Posso enviar o material do enunciado?</summary>
+          <p data-i18n="f5_r">Sim: fotos, PDFs e documentos do Word. O agente pergunta sobre esse texto, sem resolvê-lo por você.</p>
+        </details>
+        <details class="pregunta">
+          <summary data-i18n="f9">Funciona no celular?</summary>
+          <p data-i18n="f9_r">Sim. Funciona no navegador e pode ser instalado como aplicativo, sem passar por nenhuma loja.</p>
+        </details>
+        <details class="pregunta">
+          <summary data-i18n="f8">Quais dados pessoais vocês pedem?</summary>
+          <p data-i18n="f8_r">Um e-mail e uma senha, ou o usuário que a sua escola fornece. Pedimos que você não escreva dados pessoais nem sensíveis no chat.</p>
+        </details>
+        <details class="pregunta">
+          <summary data-i18n="f10">Ele pesquisa na internet?</summary>
+          <p data-i18n="f10_r">Não. Ele trabalha com o seu enunciado, o seu material e as suas respostas.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============================================================ CIERRE -->
+    <section class="cierre" id="contacto" aria-labelledby="cierre-titulo">
+      <h2 id="cierre-titulo" class="cierre__titulo" data-reveal data-i18n="cierre_titulo">Leve o MIND FIRST para a sua escola.</h2>
+      <p class="cierre__texto" data-reveal data-i18n="cierre_texto">Escreva para a gente e mostramos como funciona com seus próprios professores e alunos.</p>
+      <div class="cierre__acciones" data-reveal>
+        <a class="boton boton--oscuro" href="mailto:contact@mindfirst.ar?subject=Demo%20do%20MIND%20FIRST%20para%20minha%20escola" data-i18n="demo_cta">Peça uma demo</a>
+        <a class="enlace enlace--oscuro" href="mailto:contact@mindfirst.ar">contact@mindfirst.ar</a>
+      </div>
+      <p class="cierre__cuenta" data-reveal><span data-i18n="cierre_cuenta">Já tem conta?</span> <a href="https://mindfirst.policloudservices.ipm.edu.ar/" data-i18n="entrar">Ir para o aplicativo</a></p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="pie__in">
+      <img class="pie__logo" src="/assets/logo_dark.png" alt="MIND FIRST" width="544" height="220" loading="lazy" />
+      <nav class="pie__links" aria-label="Rodapé" data-i18n-aria="nav_pie">
+        <a href="#como" data-i18n="nav_como">Como funciona</a>
+        <a href="#docentes" data-i18n="nav_docentes">Para professores</a>
+        <a href="#escuelas" data-i18n="nav_escuelas">Para escolas</a>
+        <a href="#preguntas" data-i18n="nav_faq">Perguntas</a>
+        <a href="https://mindfirst.policloudservices.ipm.edu.ar/" data-i18n="entrar">Ir para o aplicativo</a>
+      </nav>
+      <a class="pie__mail" href="mailto:contact@mindfirst.ar">contact@mindfirst.ar</a>
+      <p class="pie__empresa" data-i18n="empresa">Um produto da SORS Intelligence</p>
+      <p class="pie__legal" data-i18n="legal">© 2026 MIND FIRST. Pense primeiro.</p>
+    </div>
+  </footer>
+
+  <dialog class="contacto" id="contacto-ventana" aria-labelledby="contacto-titulo">
+    <form method="dialog" class="contacto__cerrar-form"><button class="contacto__cerrar" aria-label="Fechar" data-i18n-aria="ct_cerrar"></button></form>
+    <h2 id="contacto-titulo" class="contacto__titulo" data-i18n="ct_titulo">Vamos conversar</h2>
+    <p class="contacto__texto" data-i18n="ct_texto">Conte sobre a sua escola e combinamos uma demonstração.</p>
+    <div class="contacto__mail">
+      <span>contact@mindfirst.ar</span>
+      <button type="button" class="contacto__copiar" aria-label="Copiar o endereço de e-mail" data-i18n-aria="ct_copiar_aria"><span data-i18n="ct_copiar">Copiar</span></button>
+    </div>
+    <div class="contacto__opciones">
+      <a class="contacto__op" data-correo="gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=contact@mindfirst.ar" target="_blank" rel="noopener"><i class="contacto__icono contacto__icono--gmail" aria-hidden="true"></i><span data-i18n="ct_gmail">Abrir no Gmail</span></a>
+      <a class="contacto__op" data-correo="outlook" href="https://outlook.office.com/mail/deeplink/compose?to=contact@mindfirst.ar" target="_blank" rel="noopener"><i class="contacto__icono contacto__icono--outlook" aria-hidden="true"></i><span data-i18n="ct_outlook">Abrir no Outlook</span></a>
+      <a class="contacto__op" data-correo="app" href="mailto:contact@mindfirst.ar"><i class="contacto__icono contacto__icono--app" aria-hidden="true"></i><span data-i18n="ct_app">Usar meu app de e-mail</span></a>
+    </div>
+  </dialog>
+
+  <script src="/i18n.js"></script>
+  <script src="/main.js" defer></script>
+  <script src="/analitica.js" defer></script>
+</body>
+</html>

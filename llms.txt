@@ -1,0 +1,70 @@
+# MIND FIRST
+
+> MIND FIRST is an AI study agent for schools that makes students think before the AI helps. It asks before it answers, builds the draft from the student's own ideas, marks what is the student's and what the AI added, and shows teachers how each student worked. For secondary school and the last years of primary. Tagline: "Think first" (Spanish: "Pensá primero").
+
+- Website: https://mindfirst.ar/ (English), https://mindfirst.ar/es/ (Spanish, Rioplatense), https://mindfirst.ar/pt/ (Brazilian Portuguese)
+- Web app: https://mindfirst.policloudservices.ipm.edu.ar/ (runs in any browser, phone or computer; installable without an app store)
+- Contact: contact@mindfirst.ar
+- In use at Instituto Politécnico Modelo (technical secondary school, Argentina), 2026 pilot.
+
+## How it works for students
+
+Every assignment follows seven stages, always in this order. The AI only writes after the student has.
+
+1. Assignment: the student pastes the task and can attach material (photos, PDFs, Word documents).
+2. Plan: the student writes what they want to achieve and how.
+3. Plan review: the agent checks the plan for four things: problem, goal, constraint and success criterion.
+4. Questions: one question at a time about what is missing. It asks; it doesn't answer for the student.
+5. Solution: only now does it write a draft, built on the student's answers and quoting their own words.
+6. Revision: the student reviews the draft; a plain "OK" isn't enough, it asks why it works for them.
+7. Closing: the student sees how much of the thinking was theirs.
+
+- In the draft, the student's words are marked in blue and what the AI added in violet.
+- Metrics: participation index (0 to 100, how much of each answer comes from the student's own thinking), share of own ideas in the draft, and words written. Each student is measured only against their own work, never ranked.
+- The agent adapts how it asks to each student's level; it never lowers the bar.
+- It does not search the internet: it works with the assignment, the material and the student's answers.
+
+## Rules the agent always follows
+
+- It never solves the assignment for the student.
+- It never offers to close the session for the student.
+- Students cannot switch these rules off.
+
+## For teachers
+
+- Publish a task with the assignment, evaluation criteria and a due date.
+- See each student's status, stage, participation, own ideas, closing and last activity, sorted by name, never ranked.
+- Read the chat and the final draft of each class task, with an AI summary and, for each criterion, the sentence where the student met it.
+- The AI never grades: the teacher evaluates.
+- Adjust how demanding the agent is per class or task (answers with own ideas, number of questions, answer cap, attachments).
+- Export each task's progress as a spreadsheet.
+
+## Privacy
+
+- Teachers see: status, stage and participation in each task; the chat and final draft of their class's tasks; whether each criterion appears, with the student's quote.
+- Teachers never see: free conversations not tied to a task (or their drafts) and the files students attach.
+- No AI-use flags or suspicion scores. Every chat a teacher opens is recorded, and students see on screen what is shared.
+- Sign-in with an email or a school username only.
+
+## For schools
+
+1. Write to contact@mindfirst.ar to plan a pilot.
+2. The institution is set up: teachers and students are added one by one or from a spreadsheet, and grouped into classes.
+3. Teachers assign the first task. Nothing to install.
+
+## Try the demo
+
+A shared demo school with made-up data. In the app, enter institution code `escuela-demo`, password `demo-escuela-2026` and one of these usernames: `bea.castro` (student), `ana.ruiz` (teacher), `marta.gomez` (school admin).
+
+## Why it exists
+
+- 54% of US teens have used AI chatbots to help with schoolwork (Pew Research Center, 2026).
+- 4 in 10 teens get the answers to their homework from AI (Common Sense Media, 2026).
+- 83% of people who wrote an essay with ChatGPT couldn't correctly quote a sentence of it right afterwards (MIT Media Lab, 2025, preliminary study).
+
+## Pages
+
+- [Home (English)](https://mindfirst.ar/): product, how it works, teachers, schools, FAQ
+- [Inicio (español)](https://mindfirst.ar/es/)
+- [Início (português)](https://mindfirst.ar/pt/)
+- [Sitemap](https://mindfirst.ar/sitemap.xml)
