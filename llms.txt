@@ -54,7 +54,10 @@ Every assignment follows seven stages, always in this order. The AI only writes 
 
 ## Try the demo
 
-A shared demo school with made-up data. In the app, enter institution code `escuela-demo`, password `demo-escuela-2026` and one of these usernames: `bea.castro` (student), `ana.ruiz` (teacher), `marta.gomez` (school admin).
+Two shared demo schools with made-up data, the same in everything but the language. In the app, enter the institution code, the password and one of the usernames.
+
+- In English, with U.S. school topics (the American Revolution, the Constitutional Convention, the Great Depression, the Civil Rights Movement): institution code `demo-school`, password `demo-school-2026`. Usernames: `maya.carter` (student), `emily.parker` (teacher), `linda.brown` (school admin).
+- In Spanish (Argentine curriculum): institution code `escuela-demo`, password `demo-escuela-2026`. Usernames: `bea.castro` (student), `ana.ruiz` (teacher), `marta.gomez` (school admin).
 
 ## Why it exists
 

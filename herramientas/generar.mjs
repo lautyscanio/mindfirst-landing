@@ -92,6 +92,7 @@ function traducir(html, idioma, t, faltan) {
   enAtributo("data-i18n-alt", "alt");
   enAtributo("data-i18n-aria", "aria-label");
   enAtributo("data-i18n-valor", "value");
+  enAtributo("data-i18n-copiar", "data-copiar");      // las credenciales de la demo: otra escuela segun el idioma
   if (t._asunto) html = html.replace(/subject=MIND%20FIRST%20demo%20for%20my%20school/g, `subject=${encodeURIComponent(t._asunto)}`);
   return html;
 }

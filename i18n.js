@@ -183,6 +183,12 @@
       pd_c_codigo: "Copiar el código de la institución",
       pd_c_clave: "Copiar la contraseña",
       pd_c_usuario: "Copiar el usuario",
+      // la demo en espanol y portugues es escuela-demo; la de ingles (en el HTML) es demo-school, con temas de escuelas de EE.UU.
+      pd_v_codigo: "escuela-demo",
+      pd_v_clave: "demo-escuela-2026",
+      pd_v_alumno: "bea.castro",
+      pd_v_docente: "ana.ruiz",
+      pd_v_admin: "marta.gomez",
       demo_cta: "Pedí una demo",
       h_piloto: "Ya en las aulas del Instituto Politécnico Modelo",
       pr_ceja: "El problema",
@@ -492,6 +498,12 @@
       pd_c_codigo: "Copiar o código da instituição",
       pd_c_clave: "Copiar a senha",
       pd_c_usuario: "Copiar o usuário",
+      // la demo en espanol y portugues es escuela-demo; la de ingles (en el HTML) es demo-school, con temas de escuelas de EE.UU.
+      pd_v_codigo: "escuela-demo",
+      pd_v_clave: "demo-escuela-2026",
+      pd_v_alumno: "bea.castro",
+      pd_v_docente: "ana.ruiz",
+      pd_v_admin: "marta.gomez",
       demo_cta: "Peça uma demo",
       h_piloto: "Já nas salas de aula do Instituto Politécnico Modelo",
       pr_ceja: "O problema",
@@ -645,6 +657,7 @@
     document.querySelectorAll("[data-i18n-alt]").forEach((el) => { const v = t[el.dataset.i18nAlt]; if (v) el.setAttribute("alt", v); });
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => { const v = t[el.dataset.i18nAria]; if (v) el.setAttribute("aria-label", v); });
     document.querySelectorAll("[data-i18n-valor]").forEach((el) => { const v = t[el.dataset.i18nValor]; if (v) { el.value = v; el.defaultValue = v; } });
+    document.querySelectorAll("[data-i18n-copiar]").forEach((el) => { const v = t[el.dataset.i18nCopiar]; if (v) el.dataset.copiar = v; });
     document.querySelectorAll('a[href^="mailto:"]').forEach((a) => {
       a.href = a.href.replace(/subject=[^&]*/, `subject=${encodeURIComponent(t._asunto)}`);
     });
