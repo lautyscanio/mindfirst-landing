@@ -46,6 +46,27 @@ Every assignment follows seven stages, always in this order. The AI only writes 
 - No AI-use flags or suspicion scores. Every chat a teacher opens is recorded, and students see on screen what is shared.
 - Sign-in with an email or a school username only.
 
+## Pedagogy
+
+- Grounded in active learning, frequent feedback and metacognition; aligned with the IDB and Ceibal report "IA presente" (2026).
+- If a student asks for the answer, the agent makes the step smaller (a more specific question, two or three options, a similar example) instead of solving it. The bar never drops.
+- At the close, two reflection questions about how the student thought, and a question to take to class built from their own words.
+- The team publishes a theory of change and does not present usage metrics as proof of learning.
+
+## Accessibility
+
+- Designed to meet WCAG 2.2 level AA in the student app, the teacher dashboard and the school admin.
+- Every release is checked automatically on every screen, in English, Spanish and Portuguese and in dark, light and high-contrast themes; a new barrier blocks the release.
+- Screen reader, keyboard and 400% zoom support; adjustable contrast, text size, spacing and line width; an easy-to-read font; reduced motion; answers in short sentences and simple words.
+- Conformance is partial until the review with real screen readers and people with disabilities is done. Statement: https://mindfirst.policloudservices.ipm.edu.ar/accesibilidad.html
+
+## Data protection and legal framework
+
+- Based on Argentina's Personal Data Protection Law 25,326. Before launching in another country, the team reviews what its law requires.
+- No advertising, no selling data, and student data is not used to train AI models. A filter hides emails, phone numbers and ID numbers before the text reaches the AI.
+- Every school signs a data processing agreement. Children under 13 need an adult's permission. Users can download their data and request correction or deletion.
+- Privacy policy: https://mindfirst.policloudservices.ipm.edu.ar/privacidad/en.html
+
 ## For schools
 
 1. Write to contact@mindfirst.ar to plan a pilot.

@@ -685,6 +685,22 @@ html[data-publico="docentes"] {
 .tarjeta__icono--ajuste::before { left: 11px; right: 11px; top: 14px; height: 2px; background: var(--ia-texto); box-shadow: 0 10px 0 var(--ia-texto); }
 .tarjeta__icono--ajuste::after { left: 22px; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--ia-texto); box-shadow: -8px 10px 0 var(--ia-texto); }
 .tarjeta__icono--planilla::before { inset: 11px; border: 2px solid var(--ia-texto); border-radius: 3px; background: linear-gradient(var(--ia-texto), var(--ia-texto)) 50% 0 / 2px 100% no-repeat, linear-gradient(var(--ia-texto), var(--ia-texto)) 0 50% / 100% 2px no-repeat; }
+/* ---------------------------------------------------------------- compromiso: pedagogía, accesibilidad y datos */
+.compromiso__tarjeta { gap: 18px; }
+.compromiso__tarjeta .tarjeta__icono { background: var(--vos-suave); }
+.compromiso__lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.compromiso__lista li { position: relative; padding-left: 22px; color: var(--tinta-2); font-size: 15px; line-height: 1.5; }
+.compromiso__lista li::before { content: ""; position: absolute; left: 3px; top: 6px; width: 5px; height: 9px; border: solid var(--vos); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.compromiso__enlace { justify-self: start; font-size: 15.5px; }
+.tarjeta__icono--pensar::before { left: 12px; top: 9px; width: 18px; height: 18px; border: 2.5px solid var(--vos-texto); border-radius: 50%; box-sizing: border-box; }
+.tarjeta__icono--pensar::after { left: 17px; top: 28px; width: 8px; height: 4px; border-radius: 0 0 3px 3px; background: var(--vos-texto); }
+.tarjeta__icono--acceso::before { left: 9px; top: 13px; width: 24px; height: 16px; border: 2.5px solid var(--vos-texto); border-radius: 50% / 60%; box-sizing: border-box; }
+.tarjeta__icono--acceso::after { left: 18px; top: 18px; width: 6px; height: 6px; border-radius: 50%; background: var(--vos-texto); }
+.tarjeta__icono--datos::before { left: 12px; top: 19px; width: 18px; height: 13px; border-radius: 3px; background: var(--vos-texto); }
+.tarjeta__icono--datos::after { left: 15px; top: 9px; width: 12px; height: 13px; border: 2.5px solid var(--vos-texto); border-bottom: 0; border-radius: 7px 7px 0 0; box-sizing: border-box; }
+.compromiso__docs { max-width: 880px; margin: 36px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; color: var(--tinta-2); font-size: 15.5px; }
+.compromiso__docs span { flex-basis: 100%; }
+.compromiso__docs a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--vos); }
 .ventana { margin: 0; border-radius: 14px; overflow: hidden; background: var(--bg-hondo); outline: 1px solid var(--linea); outline-offset: -1px; }
 .ventana__barra { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; background: var(--papel-2); }
 .ventana__barra i { width: 9px; height: 9px; border-radius: 50%; background: var(--papel-3); }
