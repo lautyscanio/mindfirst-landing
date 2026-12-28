@@ -687,6 +687,7 @@ html[data-publico="docentes"] {
 .tarjeta__icono--planilla::before { inset: 11px; border: 2px solid var(--ia-texto); border-radius: 3px; background: linear-gradient(var(--ia-texto), var(--ia-texto)) 50% 0 / 2px 100% no-repeat, linear-gradient(var(--ia-texto), var(--ia-texto)) 0 50% / 100% 2px no-repeat; }
 /* ---------------------------------------------------------------- compromiso: pedagogía, accesibilidad y datos */
 .compromiso__tarjeta { gap: 18px; }
+.compromiso .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }       /* cuatro pilares: dos por fila */
 .compromiso__tarjeta .tarjeta__icono { background: var(--vos-suave); }
 .compromiso__lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .compromiso__lista li { position: relative; padding-left: 22px; color: var(--tinta-2); font-size: 15px; line-height: 1.5; }

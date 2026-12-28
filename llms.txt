@@ -60,6 +60,13 @@ Every assignment follows seven stages, always in this order. The AI only writes 
 - Screen reader, keyboard and 400% zoom support; adjustable contrast, text size, spacing and line width; an easy-to-read font; reduced motion; answers in short sentences and simple words.
 - Conformance is partial until the review with real screen readers and people with disabilities is done. Statement: https://mindfirst.policloudservices.ipm.edu.ar/accesibilidad.html
 
+## Students' wellbeing
+
+- MIND FIRST is not built to maximize screen time. There are no leaderboards, percentiles or comparisons between classmates, no streaks or rewards for coming back, no ads and no countdowns on due dates.
+- It never labels a student as a suspected AI user and uses no AI detectors.
+- If a student writes something that shows they may be at risk, the app pauses, shows who to ask for help (in Argentina, the 135 helpline) and notifies the school or responsible adult without sending what the student wrote.
+- Students can always read what their teacher sees and what they don't.
+
 ## Data protection and legal framework
 
 - Based on Argentina's Personal Data Protection Law 25,326. Before launching in another country, the team reviews what its law requires.
