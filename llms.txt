@@ -84,10 +84,7 @@ Every assignment follows seven stages, always in this order. The AI only writes 
 
 ## Try the demo
 
-Two shared demo schools with made-up data, the same in everything but the language. In the app, enter the institution code, the password and one of the usernames.
-
-- In English, with U.S. school topics (the American Revolution, the Constitutional Convention, the Great Depression, the Civil Rights Movement): institution code `demo-school`, password `demo-school-2026`. Usernames: `maya.carter` (student), `emily.parker` (teacher), `linda.brown` (school admin).
-- In Spanish (Argentine curriculum): institution code `escuela-demo`, password `demo-escuela-2026`. Usernames: `bea.castro` (student), `ana.ruiz` (teacher), `marta.gomez` (school admin).
+Guided demo, no password and no AI: pick a role at https://mindfirst.policloudservices.ipm.edu.ar/demo (student, teacher or school admin). Each visitor gets a private copy of a made-up school, a short tour shows what matters, and the chat replies with prepared texts. The copy deletes itself after 2 hours.
 
 ## Why it exists
 

@@ -87,10 +87,10 @@ their own ideas"). Si cambia la interfaz de la app, conviene volver a sacarlas.
 
 ## Probar la demo
 
-La sección `#probar` publica las credenciales de la escuela de demostración de la app (`escuela-demo`, sembrada con
-`python -m app.tools.sembrar_demo --escuela`). Es compartida por todos los que la prueban: la app no deja cambiar sus
-contraseñas ni roles, ni desactivar o borrar cuentas, ni invitar docentes o tocar el plan (`Backend/app/escuelas/demo.py`).
-Si se vuelve a sembrar con otra contraseña, hay que cambiarla también acá (`index.html`).
+La sección `#probar` lleva a la **demo guiada** de la app (spec 030): `…/demo?rol=alumno`, `?rol=docente` o
+`?rol=escuela`. Ahí se elige el rol y se entra sin contraseña a una copia propia de la escuela de demostración, con un
+recorrido guiado; el chat responde con textos preparados (sin IA) y la copia se borra sola a las 2 horas. Ya no se
+publica ninguna contraseña.
 
 ## Las partes interactivas
 
