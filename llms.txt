@@ -64,7 +64,9 @@ Every assignment follows seven stages, always in this order. The AI only writes 
 
 - MIND FIRST is not built to maximize screen time. There are no leaderboards, percentiles or comparisons between classmates, no streaks or rewards for coming back, no ads and no countdowns on due dates.
 - It never labels a student as a suspected AI user and uses no AI detectors.
-- If a student writes something that shows they may be at risk, the app pauses, shows who to ask for help (in Argentina, the 135 helpline) and notifies the school or responsible adult without sending what the student wrote.
+- If a student writes something that shows they may be at risk, the app pauses, shows who to ask for help (in Argentina, the 135 helpline) and notifies the school, their teachers or the responsible adult without sending what the student wrote.
+- If a student insults or attacks someone, the message is not sent to the AI and the school and the student's teachers see a respectful-conduct notice, without the text.
+- If most of the work in an assignment does not come from the student's own ideas (for example, it was pasted), the teacher sees a notice to talk it over, with that figure. It never says the student used AI and it never changes the grade.
 - Students can always read what their teacher sees and what they don't.
 
 ## Data protection and legal framework
